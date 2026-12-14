@@ -21,7 +21,7 @@ for (const p of pages) {
   if (/\bsrc\s*=\s*["']https?:/i.test(html)) fail(`${p}: external src="http..."`);
   if (/url\(\s*['"]?https?:/i.test(html)) fail(`${p}: external url(http...)`);
   ids[p] = [...html.matchAll(/<section\b[^>]*\bid\s*=\s*["']([^"']+)["']/gi)].map((m) => m[1]);
-  for (const s of ['archive.org/download/kino-app/kino.apk', '6793041', '7152029', 't.me/Kinoapptv'])
+  for (const s of ['github.com/kinotvapp/kino-light/releases/latest/download/kino.apk', '7702264', '7098318', 't.me/Kinoapptv'])
     if (!html.includes(s)) fail(`${p}: missing ${s}`);
   if (/xuper/i.test(html)) fail(`${p}: contains "xuper"`);
   for (const id of ['inicio', 'que-es', 'plugins', 'comunidad', 'descargar', 'ayuda'])
