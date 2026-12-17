@@ -89,6 +89,7 @@ h2.display{font-size:clamp(2.1rem,4.4vw,3.2rem)}
 .hero-code{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
 .hero-code span{color:var(--mut);font-size:.9rem}
 .hero-code code{font:600 1.15rem var(--font);letter-spacing:.06em;color:var(--paper);background:var(--glass);border:1px solid var(--line-soft);border-radius:8px;padding:5px 14px;user-select:all}
+.hero-code .hc{display:inline-flex;align-items:center;gap:10px}
 .hero-code .btn{padding:8px 16px;font-size:.84rem}
 .hero-art{position:relative;min-height:380px;opacity:0;transform:translateY(18px);animation:hero-in .8s .15s cubic-bezier(.2,.7,.2,1) forwards}
 .hero-art .tv{width:100%;border-radius:var(--radius-hero,12px);border:1px solid var(--line);box-shadow:0 40px 90px rgba(0,0,0,.6);display:block}
