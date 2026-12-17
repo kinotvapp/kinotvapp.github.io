@@ -145,6 +145,7 @@
 
   const INDEX_URL = 'https://raw.githubusercontent.com/kinotvapp/kino-plugins/HEAD/index.json';
   const RAIL_MAX = 12; // most-popular themes shown in the rail; the rest live behind "see all"
+  const PLUGINS_MAX = 12; // official Kino plugins showcased in the plugins rail
   const manifestUrl = (address) => `https://raw.githubusercontent.com/${address}/HEAD/kino-plugin.json`;
 
   const T = {
@@ -165,6 +166,7 @@
       variant: (i, n) => `Variante ${i} de ${n}`,
       by: 'por',
       saved: '¡Guardado! Se aplica solo en este sitio, como vista previa.',
+      catLabel: { movies: 'Películas', series: 'Series', live: 'En vivo', radio: 'Radio', subtitles: 'Subtítulos', utilities: 'Utilidades', codecs: 'Códecs', anime: 'Anime', manga: 'Manga', tv: 'TV', images: 'Imágenes', wallpaper: 'Fondos' },
     },
     en: {
       loading: 'Looking for themes published with the kino-plugin topic…',
@@ -183,6 +185,7 @@
       variant: (i, n) => `Variant ${i} of ${n}`,
       by: 'by',
       saved: 'Saved! This only applies here, as a preview.',
+      catLabel: { movies: 'Movies', series: 'Series', live: 'Live', radio: 'Radio', subtitles: 'Subtitles', utilities: 'Utility', codecs: 'Codecs', anime: 'Anime', manga: 'Manga', tv: 'TV', images: 'Images', wallpaper: 'Wallpapers' },
     },
   }[LANG];
 
@@ -357,6 +360,29 @@
     return card;
   }
 
+  const PLUGINS_ROOT = document.getElementById('pluginsGrid');
+
+  // A compact card for an official Kino plugin; links out to its GitHub repo.
+  function pluginCardFor(entry) {
+    const card = el('a', 'theme-card plugin-card');
+    card.href = 'https://github.com/' + entry.address;
+    card.target = '_blank';
+    card.rel = 'noopener';
+    const icon = document.createElement('img');
+    icon.className = 'theme-card__icon';
+    icon.loading = 'lazy';
+    icon.alt = '';
+    icon.src = entry.icon || '';
+    icon.addEventListener('error', () => { icon.style.visibility = 'hidden'; }, { once: true });
+    if (!entry.icon) icon.style.visibility = 'hidden';
+    const body = el('div', 'theme-card__body');
+    body.appendChild(el('h3', null, entry.name || entry.id));
+    const cat = (entry.categories || []).find((c) => c && c !== 'themes');
+    if (cat) body.appendChild(el('span', 'plugin-cat', (T.catLabel && T.catLabel[cat]) || cat));
+    card.append(icon, body);
+    return card;
+  }
+
   async function onTry(entry, card, btn) {
     const old = btn.textContent;
     btn.disabled = true;
@@ -403,6 +429,17 @@
       ROOT.appendChild(frag);
       const saved = readSaved();
       if (saved) { markActiveCard(saved.address); showResetChip(true); }
+
+      // Showcase of official Kino plugins (kinotvapp/*, non-theme), linking to their repos.
+      if (PLUGINS_ROOT) {
+        const pfrag = document.createDocumentFragment();
+        (data.entries || [])
+          .filter((e) => /^kinotvapp\//i.test(e.address || '') && !(e.categories || []).includes('themes'))
+          .sort((a, b) => (b.popularity || 0) - (a.popularity || 0) || (b.updatedAt || 0) - (a.updatedAt || 0))
+          .slice(0, PLUGINS_MAX)
+          .forEach((e) => pfrag.appendChild(pluginCardFor(e)));
+        PLUGINS_ROOT.appendChild(pfrag);
+      }
     } catch (err) {
       status.textContent = '';
       const wrap = el('span', null, T.error);

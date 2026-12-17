@@ -193,6 +193,11 @@ h1.display{opacity:0;animation:hero-in .7s cubic-bezier(.2,.7,.2,1) forwards}
 .themes-links{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
 .themes-all{color:var(--red-hi);text-decoration:none;font-weight:600;font-size:.95rem}
 .themes-all:hover{text-decoration:underline}
+.creators{margin-top:64px;border-top:1px solid var(--line-soft);padding-top:48px}
+.creators-title{font-weight:600;font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.01em;margin-bottom:14px;max-width:16em}
+.creators-title em{font-style:italic;color:var(--red-hi);font-weight:500}
+.plugin-card{text-decoration:none;color:inherit}
+.plugin-cat{align-self:flex-start;font:600 .72rem var(--font);color:var(--red-hi);border:1px solid var(--line-soft);border-radius:999px;padding:3px 10px}
 
 /* ---------- community ---------- */
 .community{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center;padding:54px}
