@@ -42,6 +42,14 @@
     return '#' + [mix(r), mix(g), mix(b)].map((ch) => ch.toString(16).padStart(2, '0')).join('');
   }
 
+  // Readable text color for a filled accent button: dark on light accents, white on dark.
+  function contrastText(hexColor) {
+    if (!HEX_RE.test(hexColor)) return '#fff';
+    const n = parseInt(hexColor.slice(1), 16);
+    const L = 0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255);
+    return L > 150 ? '#0a0a0c' : '#fff';
+  }
+
   function resolveFill(token, colors) {
     if (typeof token !== 'string') return colors.textPrimary || DEFAULTS.colors.textPrimary;
     if (HEX_RE.test(token)) return token;
@@ -91,7 +99,7 @@
   // ---------- every page that loads this script, not only the one with   ----------
   // ---------- the theme gallery on it.                                    ----------
   const SITE_ROOT = document.documentElement;
-  const SITE_VARS = ['--ink', '--red', '--red-hi', '--paper', '--mut', '--radius-btn', '--radius-card', '--radius-hero'];
+  const SITE_VARS = ['--ink', '--red', '--red-hi', '--on-red', '--paper', '--mut', '--radius-btn', '--radius-card', '--radius-hero'];
   const siteLogoNav = document.getElementById('siteLogoNav');
   const siteLogoFooter = document.getElementById('siteLogoFooter');
   const originalNavLogo = siteLogoNav ? siteLogoNav.cloneNode(true) : null;
@@ -122,6 +130,7 @@
     SITE_ROOT.style.setProperty('--ink', c('background'));
     SITE_ROOT.style.setProperty('--red', c('accent'));
     SITE_ROOT.style.setProperty('--red-hi', lighten(c('accent'), 0.18));
+    SITE_ROOT.style.setProperty('--on-red', contrastText(c('accent')));
     SITE_ROOT.style.setProperty('--paper', c('textPrimary'));
     SITE_ROOT.style.setProperty('--mut', c('textSecondary'));
     SITE_ROOT.style.setProperty('--radius-btn', (Number(shape.buttonRadius) || DEFAULTS.shape.buttonRadius) + 'px');

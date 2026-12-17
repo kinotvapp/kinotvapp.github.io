@@ -50,7 +50,7 @@ section{padding:104px 0;position:relative}
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:var(--radius-btn,6px);font:600 .95rem var(--font);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,transform .15s;color:#fff}
 .btn:active{transform:scale(.97)}
-.btn--primary{background:var(--red)}
+.btn--primary{background:var(--red);color:var(--on-red,#fff)}
 .btn--primary:hover{background:var(--red-hi)}
 .btn--ghost{border-color:var(--line);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .btn--ghost:hover{border-color:rgba(255,255,255,.4)}
