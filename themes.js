@@ -144,6 +144,7 @@
   if (!ROOT) return; // gallery section not on this page; site-wide theming above still applied
 
   const INDEX_URL = 'https://raw.githubusercontent.com/kinotvapp/kino-plugins/HEAD/index.json';
+  const RAIL_MAX = 12; // most-popular themes shown in the rail; the rest live behind "see all"
   const manifestUrl = (address) => `https://raw.githubusercontent.com/${address}/HEAD/kino-plugin.json`;
 
   const T = {
@@ -344,7 +345,6 @@
 
     const body = el('div', 'theme-card__body');
     body.appendChild(el('h3', null, entry.name || entry.id));
-    body.appendChild(el('p', null, entry.description || ''));
     if (entry.author) body.appendChild(el('small', 'theme-card__by', `${T.by} ${entry.author}`));
 
     const badge = el('span', 'theme-card__badge', T.activeBadge);
@@ -398,6 +398,7 @@
       const frag = document.createDocumentFragment();
       entries
         .sort((a, b) => (b.popularity || 0) - (a.popularity || 0) || (b.updatedAt || 0) - (a.updatedAt || 0))
+        .slice(0, RAIL_MAX)
         .forEach((e) => frag.appendChild(cardFor(e)));
       ROOT.appendChild(frag);
       const saved = readSaved();
