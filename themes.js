@@ -150,7 +150,7 @@
   const T = {
     es: {
       loading: 'Buscando temas publicados con la etiqueta kino-plugin…',
-      count: (n) => `${n} temas encontrados en kinotvapp/kino-plugins`,
+      count: (n) => `Tenemos hasta ${n} temas`,
       empty: 'No se encontró ningún tema por ahora.',
       error: 'No se pudo cargar el catálogo. ',
       retry: 'Reintentar',
@@ -168,7 +168,7 @@
     },
     en: {
       loading: 'Looking for themes published with the kino-plugin topic…',
-      count: (n) => `${n} themes found in kinotvapp/kino-plugins`,
+      count: (n) => `We have up to ${n} themes`,
       empty: 'No themes found right now.',
       error: 'Could not load the catalog. ',
       retry: 'Retry',
