@@ -307,6 +307,28 @@
 
   // ---------- catalog + cards ----------
   const status = document.getElementById('themesStatus');
+  if (stage) stage.hidden = true; // themes apply directly from each card; no live preview
+
+  // "Back to classic" control, shown in the toolbar while a theme is applied.
+  function showResetChip(active) {
+    let chip = document.getElementById('themeResetChip');
+    if (active) {
+      if (!chip) {
+        chip = el('button', 'btn btn--ghost', T.reset);
+        chip.id = 'themeResetChip';
+        chip.type = 'button';
+        chip.addEventListener('click', () => {
+          try { localStorage.removeItem(STORE_KEY); } catch (_) {}
+          applySiteWide(null);
+          markActiveCard(null);
+          showResetChip(false);
+        });
+        status.appendChild(chip);
+      }
+    } else if (chip) {
+      chip.remove();
+    }
+  }
 
   function cardFor(entry) {
     const card = el('div', 'theme-card');
@@ -353,8 +375,8 @@
         address: entry.address, pluginName: data.name || entry.name, author: data.author || entry.author,
         icon: entry.icon, variants, index: 0,
       };
-      showCurrentVariant();
-      stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      saveCurrent();          // apply the theme site-wide at once, no live preview
+      showResetChip(true);
     } catch (err) {
       btn.textContent = T.failed;
       setTimeout(() => { btn.textContent = old; }, 2200);
@@ -379,7 +401,7 @@
         .forEach((e) => frag.appendChild(cardFor(e)));
       ROOT.appendChild(frag);
       const saved = readSaved();
-      if (saved) markActiveCard(saved.address);
+      if (saved) { markActiveCard(saved.address); showResetChip(true); }
     } catch (err) {
       status.textContent = '';
       const wrap = el('span', null, T.error);
