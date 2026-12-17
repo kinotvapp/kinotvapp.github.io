@@ -167,6 +167,7 @@
       by: 'por',
       saved: '¡Guardado! Se aplica solo en este sitio, como vista previa.',
       catLabel: { movies: 'Películas', series: 'Series', live: 'En vivo', radio: 'Radio', subtitles: 'Subtítulos', utilities: 'Utilidades', codecs: 'Códecs', anime: 'Anime', manga: 'Manga', tv: 'TV', images: 'Imágenes', wallpaper: 'Fondos' },
+      plugLabel: { 'kinotvapp/kino-plugin-archive-audio': 'Música', 'kinotvapp/kino-plugin-podcasts': 'Podcasts', 'kinotvapp/kino-plugin-lector-mobi': 'Libros', 'kinotvapp/kino-plugin-clasicos': 'Cine clásico' },
     },
     en: {
       loading: 'Looking for themes published with the kino-plugin topic…',
@@ -186,6 +187,7 @@
       by: 'by',
       saved: 'Saved! This only applies here, as a preview.',
       catLabel: { movies: 'Movies', series: 'Series', live: 'Live', radio: 'Radio', subtitles: 'Subtitles', utilities: 'Utility', codecs: 'Codecs', anime: 'Anime', manga: 'Manga', tv: 'TV', images: 'Images', wallpaper: 'Wallpapers' },
+      plugLabel: { 'kinotvapp/kino-plugin-archive-audio': 'Music', 'kinotvapp/kino-plugin-podcasts': 'Podcasts', 'kinotvapp/kino-plugin-lector-mobi': 'Books', 'kinotvapp/kino-plugin-clasicos': 'Classic cinema' },
     },
   }[LANG];
 
@@ -362,6 +364,14 @@
 
   const PLUGINS_ROOT = document.getElementById('pluginsGrid');
 
+  // A human label for a plugin: a per-plugin override first (fixes a few mis-tagged
+  // official plugins without touching their repos), else its first real category.
+  function pluginLabel(entry) {
+    if (T.plugLabel && T.plugLabel[entry.address]) return T.plugLabel[entry.address];
+    const cat = (entry.categories || []).find((c) => c && c !== 'themes');
+    return cat ? ((T.catLabel && T.catLabel[cat]) || cat) : '';
+  }
+
   // A compact card for an official Kino plugin; links out to its GitHub repo.
   function pluginCardFor(entry) {
     const card = el('a', 'theme-card plugin-card');
@@ -377,8 +387,8 @@
     if (!entry.icon) icon.style.visibility = 'hidden';
     const body = el('div', 'theme-card__body');
     body.appendChild(el('h3', null, entry.name || entry.id));
-    const cat = (entry.categories || []).find((c) => c && c !== 'themes');
-    if (cat) body.appendChild(el('span', 'plugin-cat', (T.catLabel && T.catLabel[cat]) || cat));
+    const label = pluginLabel(entry);
+    if (label) body.appendChild(el('span', 'plugin-cat', label));
     card.append(icon, body);
     return card;
   }
@@ -432,12 +442,17 @@
 
       // Showcase of official Kino plugins (kinotvapp/*, non-theme), linking to their repos.
       if (PLUGINS_ROOT) {
-        const pfrag = document.createDocumentFragment();
-        (data.entries || [])
+        const official = (data.entries || [])
           .filter((e) => /^kinotvapp\//i.test(e.address || '') && !(e.categories || []).includes('themes'))
-          .sort((a, b) => (b.popularity || 0) - (a.popularity || 0) || (b.updatedAt || 0) - (a.updatedAt || 0))
-          .slice(0, PLUGINS_MAX)
-          .forEach((e) => pfrag.appendChild(pluginCardFor(e)));
+          .sort((a, b) => (b.popularity || 0) - (a.popularity || 0) || (b.updatedAt || 0) - (a.updatedAt || 0));
+        // Front-load variety: the most popular of each distinct type first, then the rest.
+        const seen = new Set(); const head = []; const tail = [];
+        official.forEach((e) => {
+          const k = pluginLabel(e) || e.address;
+          if (seen.has(k)) { tail.push(e); } else { seen.add(k); head.push(e); }
+        });
+        const pfrag = document.createDocumentFragment();
+        head.concat(tail).slice(0, PLUGINS_MAX).forEach((e) => pfrag.appendChild(pluginCardFor(e)));
         PLUGINS_ROOT.appendChild(pfrag);
       }
     } catch (err) {
