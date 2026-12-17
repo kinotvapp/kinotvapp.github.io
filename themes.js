@@ -144,7 +144,7 @@
   if (!ROOT) return; // gallery section not on this page; site-wide theming above still applied
 
   const INDEX_URL = 'https://raw.githubusercontent.com/kinotvapp/kino-plugins/HEAD/index.json';
-  const RAIL_MAX = 12; // most-popular themes shown in the rail; the rest live behind "see all"
+  const RAIL_MAX = 30; // most-popular themes shown in the rail; the rest live behind "see all"
   const PLUGINS_MAX = 12; // official Kino plugins showcased in the plugins rail
   const manifestUrl = (address) => `https://raw.githubusercontent.com/${address}/HEAD/kino-plugin.json`;
 
