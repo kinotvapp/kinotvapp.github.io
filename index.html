@@ -22,14 +22,17 @@
   <meta name="twitter:title" content="Kino — reproductor de películas, series y canales en vivo">
   <meta name="twitter:description" content="Kino: un reproductor de películas, series y canales en vivo para celular y TV, con plugins que cualquiera puede publicar.">
   <meta name="twitter:image" content="https://kinoverse.app/assets/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
+  <script src="themes.js" defer></script>
 </head>
 <body>
   <header class="nav">
     <div class="wrap">
-      <a href="#inicio"><img src="assets/kino-tv-logo.svg" alt="Kino"></a>
-      <nav class="nav-links"><a href="#inicio">Inicio</a><a href="#que-es">Qué es</a><a href="#plugins">Plugins</a><a href="#comunidad">Comunidad</a><a href="#ayuda">Ayuda</a><a href="https://kinoverse.app/tv/">Kino en la web</a></nav>
+      <a href="#inicio"><span class="site-logo" id="siteLogoNav"><img src="assets/kino-tv-logo.svg" alt="Kino"></span></a>
+      <nav class="nav-links"><a href="#inicio">Inicio</a><a href="#que-es">Qué es</a><a href="#plugins">Plugins</a><a href="#temas">Temas</a><a href="#comunidad">Comunidad</a><a href="#ayuda">Ayuda</a><a href="https://kinoverse.app/tv/">Kino en la web</a></nav>
       <div class="nav-end">
         <a href="https://github.com/kinotvapp/kino-light" aria-label="Ver el código en GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
         <a href="/en/">English</a>
@@ -42,67 +45,98 @@
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="wrap">
       <div>
-        <div class="eyebrow">Cine, series y TV en vivo</div>
+        <div class="kicker">Cine, series y TV en vivo</div>
         <h1 class="display">Tu cine,<br><em>a tu manera.</em></h1>
         <p class="lead">Un reproductor para el celular y la TV —el mismo APK en los dos— que trae el contenido desde plugins que tú eliges.</p>
         <div class="btns"><a class="btn btn--primary" href="https://github.com/kinotvapp/kino-light/releases/latest/download/kino.apk">Descargar Kino</a><a class="btn btn--ghost" href="#que-es">Cómo funciona</a></div>
         <small>Para celular, Android TV y Fire TV</small>
       </div>
       <div class="hero-art">
-        <div class="glow"></div>
         <img class="tv" src="assets/shot-tv-home.webp" alt="Home de Kino en la TV">
         <img class="ph" src="assets/shot-phone-home.webp" alt="Home de Kino en el celular">
       </div>
     </div>
+    <div class="sprockets bottom"></div>
   </section>
-  <section class="stats-sec"><div class="wrap"><div class="glass stats reveal">
+  <section class="stats-sec"><div class="wrap"><div class="frame stats">
     <div><b>1 APK</b><span>celular y TV</span></div><div><b>0</b><span>anuncios ni rastreadores</span></div>
     <div><b>100 %</b><span>en tu aparato, sin servidor propio</span></div><div><b>∞</b><span>plugins abiertos</span></div>
   </div></div></section>
   <section id="que-es"><div class="wrap">
-    <div class="eyebrow">Explora Kino</div>
+    <div class="kicker">Explora Kino</div>
     <h2 class="display">¿Qué veremos <em>hoy?</em></h2>
-    <div class="tiles"><div class="tile reveal"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="36" rx="4"/><path d="M8 24h48M8 40h48M20 14v36M44 14v36"/></svg><span>Películas</span></div><div class="tile reveal"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="16" width="52" height="32" rx="4"/><path d="M22 56h20M32 48v8M26 25l14 7-14 7z"/></svg><span>Series</span></div><div class="tile reveal"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l6 16 17 1-13 11 4 17-14-9-14 9 4-17L9 23l17-1z"/></svg><span>Anime</span></div><div class="tile reveal"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="5"/><path d="M20 20a16 16 0 000 24M44 20a16 16 0 010 24M12 12a28 28 0 000 40M52 12a28 28 0 010 40"/></svg><span>Canales en vivo</span></div><div class="tile reveal"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8v32M18 28l14 14 14-14M10 54h44"/></svg><span>Descargas sin internet</span></div><div class="tile reveal"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="18" width="44" height="32" rx="8"/><path d="M32 18V8M24 32v4M40 32v4M24 44h16"/></svg><span>Kinobot (IA)</span></div></div>
+    <div class="tiles"><div class="tile"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="36" rx="4"/><path d="M8 24h48M8 40h48M20 14v36M44 14v36"/></svg><span>Películas</span></div><div class="tile"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="16" width="52" height="32" rx="4"/><path d="M22 56h20M32 48v8M26 25l14 7-14 7z"/></svg><span>Series</span></div><div class="tile"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l6 16 17 1-13 11 4 17-14-9-14 9 4-17L9 23l17-1z"/></svg><span>Anime</span></div><div class="tile"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="5"/><path d="M20 20a16 16 0 000 24M44 20a16 16 0 010 24M12 12a28 28 0 000 40M52 12a28 28 0 010 40"/></svg><span>Canales en vivo</span></div><div class="tile"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8v32M18 28l14 14 14-14M10 54h44"/></svg><span>Descargas sin internet</span></div><div class="tile"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="18" width="44" height="32" rx="8"/><path d="M32 18V8M24 32v4M40 32v4M24 44h16"/></svg><span>Kinobot (IA)</span></div></div>
   </div></section>
   <section><div class="wrap">
     <div class="split">
       <div class="reveal">
-        <div class="eyebrow">Conoce la app</div>
+        <div class="kicker">Conoce la app</div>
         <h2 class="display">De la tele al <em>celular</em></h2>
         <p>Usa el control remoto en tu televisor o los dedos en el celular: la misma app se acomoda a cada pantalla.</p>
         <div class="toggle"><button data-view="tv" aria-pressed="true">Vista TV</button><button data-view="phone" aria-pressed="false">Vista celular</button></div>
       </div>
-      <div class="shots reveal" data-active="tv">
+      <div class="shots" data-active="tv">
         <img class="s-tv" src="assets/shot-tv-home.webp" alt="Kino en la TV" loading="lazy">
         <img class="s-ph" src="assets/shot-phone-home.webp" alt="Home de Kino en el celular" loading="lazy">
         <img class="s-ph" src="assets/shot-phone-plugins.webp" alt="Plugins en Kino en el celular" loading="lazy">
       </div>
     </div>
     <div class="grid3 features">
-      <div class="glass reveal"><h3>Continuar viendo</h3><p>Retoma en el minuto exacto, en cualquiera de tus aparatos.</p></div>
-      <div class="glass reveal"><h3>Subtítulos e idioma</h3><p>Elige el audio y los subtítulos que prefieras, según lo disponible.</p></div>
-      <div class="glass reveal"><h3>Chromecast</h3><p>Manda lo que ves a un Chromecast o TV compatible.</p></div>
+      <div class="frame"><h3>Continuar viendo</h3><p>Retoma en el minuto exacto, en cualquiera de tus aparatos.</p></div>
+      <div class="frame"><h3>Subtítulos e idioma</h3><p>Elige el audio y los subtítulos que prefieras, según lo disponible.</p></div>
+      <div class="frame"><h3>Chromecast</h3><p>Manda lo que ves a un Chromecast o TV compatible.</p></div>
     </div>
   </div></section>
   <section id="plugins"><div class="wrap">
-    <div class="eyebrow">Plugins</div>
+    <div class="kicker">Plugins</div>
     <h2 class="display">Tú eliges <em>de dónde</em></h2>
     <p style="margin-top:20px;max-width:38em">Un plugin es una fuente de contenido que cualquiera puede publicar como un repositorio público en GitHub.</p>
     <div class="grid3 sub">
-      <div class="glass step reveal"><b>1</b><h3>Escribe el repositorio</h3><p>Pon <code>usuario/repositorio</code> en Kino.</p></div>
-      <div class="glass step reveal"><b>2</b><h3>Mira a qué se conecta</h3><p>Ves los sitios que usará y decides si lo apruebas.</p></div>
-      <div class="glass step reveal"><b>3</b><h3>Listo</h3><p>Sus resultados aparecen en la búsqueda y en el Home.</p></div>
+      <div class="frame step"><b>1</b><h3>Escribe el repositorio</h3><p>Pon <code>usuario/repositorio</code> en Kino.</p></div>
+      <div class="frame step"><b>2</b><h3>Mira a qué se conecta</h3><p>Ves los sitios que usará y decides si lo apruebas.</p></div>
+      <div class="frame step"><b>3</b><h3>Listo</h3><p>Sus resultados aparecen en la búsqueda y en el Home.</p></div>
     </div>
     <div class="grid2" style="margin-top:20px">
-      <div class="glass reveal"><h3>Internet Archive</h3><p>El plugin más simple: películas y TV de dominio público. Buen punto de partida para escribir el tuyo.</p><p style="margin-top:12px"><a href="https://github.com/kinotvapp/kino-plugin-archive">kinotvapp/kino-plugin-archive</a></p></div>
-      <div class="glass reveal"><h3>Tu servidor</h3><p>El ejemplo completo: ajustes, autenticación, tu propio servidor, descargas y canales en vivo con M3U+XMLTV.</p><p style="margin-top:12px"><a href="https://github.com/kinotvapp/kino-plugin-own-server">kinotvapp/kino-plugin-own-server</a></p></div>
+      <div class="frame"><h3>Internet Archive</h3><p>El plugin más simple: películas y TV de dominio público. Buen punto de partida para escribir el tuyo.</p><p style="margin-top:12px"><a href="https://github.com/kinotvapp/kino-plugin-archive">kinotvapp/kino-plugin-archive</a></p></div>
+      <div class="frame"><h3>Tu servidor</h3><p>El ejemplo completo: ajustes, autenticación, tu propio servidor, descargas y canales en vivo con M3U+XMLTV.</p><p style="margin-top:12px"><a href="https://github.com/kinotvapp/kino-plugin-own-server">kinotvapp/kino-plugin-own-server</a></p></div>
     </div>
     <p style="margin-top:24px"><a class="btn btn--ghost" href="https://kinotvapp.github.io/kino-plugins/">Guía completa para escribir un plugin →</a></p>
   </div></section>
+  <section id="temas"><div class="wrap">
+    <div class="kicker">Apariencia</div>
+    <h2 class="display">Elige tu <em>tema</em></h2>
+    <p style="margin-top:20px;max-width:38em">Los temas también son plugins: la comunidad los publica en GitHub con la etiqueta <code>kino-plugin</code> y cambian el logo, el fondo y los colores de toda la app. Pruébalos aquí antes de instalarlos.</p>
+
+    <div class="theme-stage" id="themeStage" data-theme="classic" data-base="">
+      <div class="stage-bg">
+        <div class="stage-head">
+          <div class="stage-logo" id="stageLogo"><img src="assets/kino-tv-logo.svg" alt="Kino"></div>
+          <div class="stage-nav"><span class="pill active">Inicio</span><span class="pill">Series</span><span class="pill">Canales</span></div>
+        </div>
+        <div class="stage-hero"></div>
+        <div class="stage-row"><div class="stage-card"></div><div class="stage-card"></div><div class="stage-card"></div><div class="stage-card"></div></div>
+        <div class="stage-progress"><span></span></div>
+        <div class="stage-btns"><button class="stage-btn-primary">Continuar viendo</button><button class="stage-btn-ghost">Más información</button></div>
+        <div class="stage-variants" id="stageVariants" hidden></div>
+      </div>
+      <div class="stage-foot">
+        <div><b id="stageThemeName">Kino clásico</b><small id="stageThemeAuthor"></small></div>
+        <div class="stage-actions">
+          <span class="stage-saved" id="stageSaved" hidden>¡Guardado! Se aplica solo en este sitio, como vista previa.</span>
+          <button class="btn btn--ghost" id="stageResetBtn" hidden>Volver al clásico</button>
+          <button class="btn btn--primary" id="stageUseBtn" hidden>Usar este tema</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="themes-toolbar" id="themesStatus" aria-live="polite"></div>
+    <div class="themes-grid" id="themesGrid"></div>
+    <p style="margin-top:24px"><a class="btn btn--ghost" href="https://kinotvapp.github.io/kino-plugins/theme-creator/">Crea tu propio tema →</a></p>
+  </div></section>
   <section id="comunidad"><div class="wrap">
-    <div class="glass community reveal">
+    <div class="frame community">
       <div>
-        <div class="eyebrow">Telegram</div>
+        <div class="kicker">Telegram</div>
         <h2 class="display">Únete a la <em>comunidad</em></h2>
         <p>Novedades de cada versión, ayuda de otras personas y Kinobot, todo en nuestro canal de Telegram.</p>
         <a class="btn btn--primary" href="https://t.me/Kinoapptv">Entrar a Telegram</a>
@@ -113,12 +147,12 @@
   <section id="descargar"><div class="wrap">
     <div class="split split--even">
       <div class="reveal">
-        <div class="eyebrow">La app</div>
+        <div class="kicker">La app</div>
         <h2 class="display">Descarga <em>Kino</em></h2>
         <p>Un solo APK sirve para celular, Android TV y Fire TV: no hay una descarga distinta por aparato.</p>
         <a class="btn btn--primary" href="https://github.com/kinotvapp/kino-light/releases/latest/download/kino.apk">Descargar APK</a>
       </div>
-      <div class="glass code-box reveal">
+      <div class="frame code-box">
         <h3>Instala con Downloader</h3>
         <div class="code-row"><div><small>Principal</small><code>7702264</code></div><button class="btn btn--primary" data-copy="7702264" data-done="¡Copiado!">Copiar</button></div><div class="code-row"><div><small>Respaldo</small><code>7098318</code></div><button class="btn btn--primary" data-copy="7098318" data-done="¡Copiado!">Copiar</button></div>
         <p style="margin:0;font-size:.92rem">Abre la app Downloader, escribe el código en el campo de URL y pulsa Go.</p>
@@ -127,13 +161,13 @@
     <div class="chips"><span class="chip">Android</span><span class="chip">Android TV</span><span class="chip">Google TV</span><span class="chip">Fire TV</span><span class="chip">TV Box</span></div>
   </div></section>
   <section id="ayuda"><div class="wrap faq">
-    <div><div class="eyebrow">Ayuda</div><h2 class="display">¿Cómo te <em>ayudamos?</em></h2></div>
+    <div><div class="kicker">Ayuda</div><h2 class="display">¿Cómo te <em>ayudamos?</em></h2></div>
     <div><details><summary>¿Es gratis?</summary><p>Sí. Kino no cuesta nada y no trae publicidad ni rastreadores.</p></details><details><summary>¿En qué aparatos funciona?</summary><p>En celulares y tablets Android, Android TV, Google TV, Fire TV y TV Box. Es el mismo APK para todos.</p></details><details><summary>¿De dónde sale el contenido?</summary><p>De los plugins que tú instalas. Kino no aloja ni controla contenido: cada plugin lo publica su propio autor.</p></details><details><summary>¿Cómo instalo un plugin?</summary><p>Abre la sección de plugins, escribe <code>usuario/repositorio</code>, revisa a qué sitios se conecta y acepta. Desde ese momento aparece en la búsqueda y en el Home.</p></details><details><summary>¿Cómo actualizo?</summary><p>La app se actualiza sola: cuando hay una versión nueva, te lo avisa dentro de Kino.</p></details><details><summary>Aviso legal</summary><p>Kino es un reproductor genérico: no aloja, indexa ni controla contenido y no apoya la piratería. Un plugin es código de terceros publicado por su autor; instalarlo y usarlo es decisión de cada persona, y el contenido es responsabilidad de quien lo publica. El código es abierto (Apache-2.0) y Kino no está afiliado con quienes lo usan o redistribuyen. Se entrega tal cual, sin garantías.</p></details></div>
   </div></section>
   </main>
   <footer><div class="wrap">
-    <img src="assets/kino-tv-logo.svg" alt="Kino">
-    <nav><a href="#inicio">Inicio</a><a href="#plugins">Plugins</a><a href="#comunidad">Comunidad</a><a href="#ayuda">Ayuda</a><a href="https://kinoverse.app/tv/">Kino en la web</a><a href="https://github.com/kinotvapp/kino-light">GitHub</a></nav>
+    <span class="site-logo" id="siteLogoFooter"><img src="assets/kino-tv-logo.svg" alt="Kino"></span>
+    <nav><a href="#inicio">Inicio</a><a href="#plugins">Plugins</a><a href="#temas">Temas</a><a href="#comunidad">Comunidad</a><a href="#ayuda">Ayuda</a><a href="https://kinoverse.app/tv/">Kino en la web</a><a href="https://github.com/kinotvapp/kino-light">GitHub</a></nav>
     <p>Código en <a href="https://github.com/kinotvapp/kino-light">kinotvapp/kino-light</a> · Apache-2.0. Kino no aloja contenido ni apoya la piratería; los plugins son responsabilidad de quien los publica.</p>
   </div></footer>
 </body>
