@@ -17,13 +17,13 @@ section{padding:96px 0;position:relative}
 .nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
 .nav img{height:30px;display:block}
 .nav-links{display:flex;gap:26px;margin-left:auto;font-size:.95rem}
-.nav-links a{text-decoration:none;color:var(--mut)}
+.nav-links a{text-decoration:none;color:var(--mut);white-space:nowrap}
 .nav-links a:hover{color:#fff}
 .nav-end{display:flex;align-items:center;gap:16px}
 .nav-links+.nav-end{margin-left:0}
 .nav-end>a:not(.btn){color:var(--mut);text-decoration:none;font-size:.95rem;display:flex}
 .nav-end svg{width:20px;height:20px}
-@media(max-width:859px){.nav-links{display:none}.nav-end{margin-left:auto}}
+@media(max-width:959px){.nav-links{display:none}.nav-links+.nav-end{margin-left:auto}}
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;font:600 .95rem var(--font);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s;color:#fff}
 .btn:hover{transform:translateY(-2px)}

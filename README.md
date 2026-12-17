@@ -1,6 +1,6 @@
 # kinotvapp.github.io
 
-Public landing page for Kino, published at https://kinotvapp.github.io/.
+Public landing page for Kino, published at https://kinoverse.app/ (and https://kinotvapp.github.io/). kinoverse.app shows this repo through the Worker in kinoverse-web; its /tv/ is the Kino TV web.
 
 Source lives in `index.html` (Spanish) and `en/index.html` (English), sharing `styles.css` and
 `assets/`. No build step — GitHub Actions deploys the files as they are.
