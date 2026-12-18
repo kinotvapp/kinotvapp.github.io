@@ -167,6 +167,7 @@
       try: 'Probar',
       trying: 'Cargando…',
       failed: 'No se pudo leer este tema',
+      screen: 'Ver pantalla',
       use: 'Usar este tema',
       active: 'Tema activo',
       reset: 'Volver al clásico',
@@ -187,6 +188,7 @@
       try: 'Try it',
       trying: 'Loading…',
       failed: 'Could not read this theme',
+      screen: 'View screen',
       use: 'Use this theme',
       active: 'Active theme',
       reset: 'Back to classic',
@@ -381,12 +383,9 @@
     return cat ? ((T.catLabel && T.catLabel[cat]) || cat) : '';
   }
 
-  // A compact card for an official Kino plugin; links out to its GitHub repo.
+  // A compact card for an official Kino plugin; links out to its GitHub repo and,
+  // when a captured screen exists, opens a live replica of the plugin's screen.
   function pluginCardFor(entry) {
-    const card = el('a', 'theme-card plugin-card');
-    card.href = 'https://github.com/' + entry.address;
-    card.target = '_blank';
-    card.rel = 'noopener';
     const icon = document.createElement('img');
     icon.className = 'theme-card__icon';
     icon.loading = 'lazy';
@@ -398,6 +397,26 @@
     body.appendChild(el('h3', null, entry.name || entry.id));
     const label = pluginLabel(entry);
     if (label) body.appendChild(el('span', 'plugin-cat', label));
+
+    const screens = window.KinoPluginScreens;
+    if (screens && screens.has(entry.address)) {
+      const card = el('div', 'theme-card plugin-card');
+      const link = el('a', 'plugin-card__link');
+      link.href = 'https://github.com/' + entry.address;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.append(icon, body);
+      const btn = el('button', 'btn btn--ghost theme-card__try', T.screen);
+      btn.type = 'button';
+      btn.addEventListener('click', () => screens.open(entry));
+      card.append(link, btn);
+      return card;
+    }
+
+    const card = el('a', 'theme-card plugin-card');
+    card.href = 'https://github.com/' + entry.address;
+    card.target = '_blank';
+    card.rel = 'noopener';
     card.append(icon, body);
     return card;
   }
