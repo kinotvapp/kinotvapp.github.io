@@ -42,6 +42,14 @@
     return '#' + [mix(r), mix(g), mix(b)].map((ch) => ch.toString(16).padStart(2, '0')).join('');
   }
 
+  // Readable text color for a filled accent button: dark on light accents, white on dark.
+  function contrastText(hexColor) {
+    if (!HEX_RE.test(hexColor)) return '#fff';
+    const n = parseInt(hexColor.slice(1), 16);
+    const L = 0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255);
+    return L > 150 ? '#0a0a0c' : '#fff';
+  }
+
   function resolveFill(token, colors) {
     if (typeof token !== 'string') return colors.textPrimary || DEFAULTS.colors.textPrimary;
     if (HEX_RE.test(token)) return token;
@@ -91,7 +99,7 @@
   // ---------- every page that loads this script, not only the one with   ----------
   // ---------- the theme gallery on it.                                    ----------
   const SITE_ROOT = document.documentElement;
-  const SITE_VARS = ['--ink', '--red', '--red-hi', '--paper', '--mut', '--radius-btn', '--radius-card', '--radius-hero'];
+  const SITE_VARS = ['--ink', '--red', '--red-hi', '--on-red', '--paper', '--mut', '--radius-btn', '--radius-card', '--radius-hero'];
   const siteLogoNav = document.getElementById('siteLogoNav');
   const siteLogoFooter = document.getElementById('siteLogoFooter');
   const originalNavLogo = siteLogoNav ? siteLogoNav.cloneNode(true) : null;
@@ -122,6 +130,7 @@
     SITE_ROOT.style.setProperty('--ink', c('background'));
     SITE_ROOT.style.setProperty('--red', c('accent'));
     SITE_ROOT.style.setProperty('--red-hi', lighten(c('accent'), 0.18));
+    SITE_ROOT.style.setProperty('--on-red', contrastText(c('accent')));
     SITE_ROOT.style.setProperty('--paper', c('textPrimary'));
     SITE_ROOT.style.setProperty('--mut', c('textSecondary'));
     SITE_ROOT.style.setProperty('--radius-btn', (Number(shape.buttonRadius) || DEFAULTS.shape.buttonRadius) + 'px');
@@ -144,18 +153,21 @@
   if (!ROOT) return; // gallery section not on this page; site-wide theming above still applied
 
   const INDEX_URL = 'https://raw.githubusercontent.com/kinotvapp/kino-plugins/HEAD/index.json';
+  const RAIL_MAX = 30; // most-popular themes shown in the rail; the rest live behind "see all"
+  const PLUGINS_MAX = 12; // official Kino plugins showcased in the plugins rail
   const manifestUrl = (address) => `https://raw.githubusercontent.com/${address}/HEAD/kino-plugin.json`;
 
   const T = {
     es: {
       loading: 'Buscando temas publicados con la etiqueta kino-plugin…',
-      count: (n) => `${n} temas encontrados en kinotvapp/kino-plugins`,
+      count: (n) => `Tenemos hasta ${n} temas`,
       empty: 'No se encontró ningún tema por ahora.',
       error: 'No se pudo cargar el catálogo. ',
       retry: 'Reintentar',
       try: 'Probar',
       trying: 'Cargando…',
       failed: 'No se pudo leer este tema',
+      screen: 'Ver pantalla',
       use: 'Usar este tema',
       active: 'Tema activo',
       reset: 'Volver al clásico',
@@ -164,16 +176,19 @@
       variant: (i, n) => `Variante ${i} de ${n}`,
       by: 'por',
       saved: '¡Guardado! Se aplica solo en este sitio, como vista previa.',
+      catLabel: { movies: 'Películas', series: 'Series', live: 'En vivo', radio: 'Radio', subtitles: 'Subtítulos', utilities: 'Utilidades', codecs: 'Códecs', anime: 'Anime', manga: 'Manga', tv: 'TV', images: 'Imágenes', wallpaper: 'Fondos' },
+      plugLabel: { 'kinotvapp/kino-plugin-archive-audio': 'Música', 'kinotvapp/kino-plugin-podcasts': 'Podcasts', 'kinotvapp/kino-plugin-lector-mobi': 'Libros', 'kinotvapp/kino-plugin-clasicos': 'Cine clásico' },
     },
     en: {
       loading: 'Looking for themes published with the kino-plugin topic…',
-      count: (n) => `${n} themes found in kinotvapp/kino-plugins`,
+      count: (n) => `We have up to ${n} themes`,
       empty: 'No themes found right now.',
       error: 'Could not load the catalog. ',
       retry: 'Retry',
       try: 'Try it',
       trying: 'Loading…',
       failed: 'Could not read this theme',
+      screen: 'View screen',
       use: 'Use this theme',
       active: 'Active theme',
       reset: 'Back to classic',
@@ -182,6 +197,8 @@
       variant: (i, n) => `Variant ${i} of ${n}`,
       by: 'by',
       saved: 'Saved! This only applies here, as a preview.',
+      catLabel: { movies: 'Movies', series: 'Series', live: 'Live', radio: 'Radio', subtitles: 'Subtitles', utilities: 'Utility', codecs: 'Codecs', anime: 'Anime', manga: 'Manga', tv: 'TV', images: 'Images', wallpaper: 'Wallpapers' },
+      plugLabel: { 'kinotvapp/kino-plugin-archive-audio': 'Music', 'kinotvapp/kino-plugin-podcasts': 'Podcasts', 'kinotvapp/kino-plugin-lector-mobi': 'Books', 'kinotvapp/kino-plugin-clasicos': 'Classic cinema' },
     },
   }[LANG];
 
@@ -307,6 +324,28 @@
 
   // ---------- catalog + cards ----------
   const status = document.getElementById('themesStatus');
+  if (stage) stage.hidden = true; // themes apply directly from each card; no live preview
+
+  // "Back to classic" control, shown in the toolbar while a theme is applied.
+  function showResetChip(active) {
+    let chip = document.getElementById('themeResetChip');
+    if (active) {
+      if (!chip) {
+        chip = el('button', 'btn btn--ghost', T.reset);
+        chip.id = 'themeResetChip';
+        chip.type = 'button';
+        chip.addEventListener('click', () => {
+          try { localStorage.removeItem(STORE_KEY); } catch (_) {}
+          applySiteWide(null);
+          markActiveCard(null);
+          showResetChip(false);
+        });
+        status.appendChild(chip);
+      }
+    } else if (chip) {
+      chip.remove();
+    }
+  }
 
   function cardFor(entry) {
     const card = el('div', 'theme-card');
@@ -322,7 +361,6 @@
 
     const body = el('div', 'theme-card__body');
     body.appendChild(el('h3', null, entry.name || entry.id));
-    body.appendChild(el('p', null, entry.description || ''));
     if (entry.author) body.appendChild(el('small', 'theme-card__by', `${T.by} ${entry.author}`));
 
     const badge = el('span', 'theme-card__badge', T.activeBadge);
@@ -332,6 +370,54 @@
     btn.addEventListener('click', () => onTry(entry, card, btn));
 
     card.append(icon, body, badge, btn);
+    return card;
+  }
+
+  const PLUGINS_ROOT = document.getElementById('pluginsGrid');
+
+  // A human label for a plugin: a per-plugin override first (fixes a few mis-tagged
+  // official plugins without touching their repos), else its first real category.
+  function pluginLabel(entry) {
+    if (T.plugLabel && T.plugLabel[entry.address]) return T.plugLabel[entry.address];
+    const cat = (entry.categories || []).find((c) => c && c !== 'themes');
+    return cat ? ((T.catLabel && T.catLabel[cat]) || cat) : '';
+  }
+
+  // A compact card for an official Kino plugin; links out to its GitHub repo and,
+  // when a captured screen exists, opens a live replica of the plugin's screen.
+  function pluginCardFor(entry) {
+    const icon = document.createElement('img');
+    icon.className = 'theme-card__icon';
+    icon.loading = 'lazy';
+    icon.alt = '';
+    icon.src = entry.icon || '';
+    icon.addEventListener('error', () => { icon.style.visibility = 'hidden'; }, { once: true });
+    if (!entry.icon) icon.style.visibility = 'hidden';
+    const body = el('div', 'theme-card__body');
+    body.appendChild(el('h3', null, entry.name || entry.id));
+    const label = pluginLabel(entry);
+    if (label) body.appendChild(el('span', 'plugin-cat', label));
+
+    const screens = window.KinoPluginScreens;
+    if (screens && screens.has(entry.address)) {
+      const card = el('div', 'theme-card plugin-card');
+      const link = el('a', 'plugin-card__link');
+      link.href = 'https://github.com/' + entry.address;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.append(icon, body);
+      const btn = el('button', 'btn btn--ghost theme-card__try', T.screen);
+      btn.type = 'button';
+      btn.addEventListener('click', () => screens.open(entry));
+      card.append(link, btn);
+      return card;
+    }
+
+    const card = el('a', 'theme-card plugin-card');
+    card.href = 'https://github.com/' + entry.address;
+    card.target = '_blank';
+    card.rel = 'noopener';
+    card.append(icon, body);
     return card;
   }
 
@@ -353,8 +439,8 @@
         address: entry.address, pluginName: data.name || entry.name, author: data.author || entry.author,
         icon: entry.icon, variants, index: 0,
       };
-      showCurrentVariant();
-      stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      saveCurrent();          // apply the theme site-wide at once, no live preview
+      showResetChip(true);
     } catch (err) {
       btn.textContent = T.failed;
       setTimeout(() => { btn.textContent = old; }, 2200);
@@ -376,10 +462,27 @@
       const frag = document.createDocumentFragment();
       entries
         .sort((a, b) => (b.popularity || 0) - (a.popularity || 0) || (b.updatedAt || 0) - (a.updatedAt || 0))
+        .slice(0, RAIL_MAX)
         .forEach((e) => frag.appendChild(cardFor(e)));
       ROOT.appendChild(frag);
       const saved = readSaved();
-      if (saved) markActiveCard(saved.address);
+      if (saved) { markActiveCard(saved.address); showResetChip(true); }
+
+      // Showcase of official Kino plugins (kinotvapp/*, non-theme), linking to their repos.
+      if (PLUGINS_ROOT) {
+        const official = (data.entries || [])
+          .filter((e) => /^kinotvapp\//i.test(e.address || '') && !(e.categories || []).includes('themes'))
+          .sort((a, b) => (b.popularity || 0) - (a.popularity || 0) || (b.updatedAt || 0) - (a.updatedAt || 0));
+        // Front-load variety: the most popular of each distinct type first, then the rest.
+        const seen = new Set(); const head = []; const tail = [];
+        official.forEach((e) => {
+          const k = pluginLabel(e) || e.address;
+          if (seen.has(k)) { tail.push(e); } else { seen.add(k); head.push(e); }
+        });
+        const pfrag = document.createDocumentFragment();
+        head.concat(tail).slice(0, PLUGINS_MAX).forEach((e) => pfrag.appendChild(pluginCardFor(e)));
+        PLUGINS_ROOT.appendChild(pfrag);
+      }
     } catch (err) {
       status.textContent = '';
       const wrap = el('span', null, T.error);

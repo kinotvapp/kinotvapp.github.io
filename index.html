@@ -24,9 +24,10 @@
   <meta name="twitter:image" content="https://kinoverse.app/assets/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
-  <script src="themes.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=8">
+  <script src="app.js?v=7" defer></script>
+  <script src="plugin-screen.js?v=8" defer></script>
+  <script src="themes.js?v=8" defer></script>
 </head>
 <body>
   <header class="nav">
@@ -49,6 +50,7 @@
         <h1 class="display">Tu cine,<br><em>a tu manera.</em></h1>
         <p class="lead">Un reproductor para el celular y la TV —el mismo APK en los dos— que trae el contenido desde plugins que tú eliges.</p>
         <div class="btns"><a class="btn btn--primary" href="https://github.com/kinotvapp/kino-light/releases/latest/download/kino.apk">Descargar Kino</a><a class="btn btn--ghost" href="#que-es">Cómo funciona</a></div>
+        <div class="hero-code"><span class="hc-label">¿Android TV o Fire TV? Código Downloader</span><div class="hc-row"><span class="hc"><code>7702264</code><button class="hc-copy" data-copy="7702264" data-done="¡Copiado!">Copiar</button></span><span class="hc"><code>7098318</code><button class="hc-copy" data-copy="7098318" data-done="¡Copiado!">Copiar</button></span></div></div>
         <small>Para celular, Android TV y Fire TV</small>
       </div>
       <div class="hero-art">
@@ -100,12 +102,17 @@
       <div class="frame"><h3>Internet Archive</h3><p>El plugin más simple: películas y TV de dominio público. Buen punto de partida para escribir el tuyo.</p><p style="margin-top:12px"><a href="https://github.com/kinotvapp/kino-plugin-archive">kinotvapp/kino-plugin-archive</a></p></div>
       <div class="frame"><h3>Tu servidor</h3><p>El ejemplo completo: ajustes, autenticación, tu propio servidor, descargas y canales en vivo con M3U+XMLTV.</p><p style="margin-top:12px"><a href="https://github.com/kinotvapp/kino-plugin-own-server">kinotvapp/kino-plugin-own-server</a></p></div>
     </div>
+    <div class="creators">
+      <h3 class="creators-title">En Kino, todos son <em>creadores</em> —desde temas hasta plugins.</h3>
+      <p style="max-width:42em">Y no es solo cine: el propio equipo de Kino publica plugins de todo —radio, podcasts, libros, música, catálogos y más. Esto es una muestra de lo que ya puedes encontrar.</p>
+      <div class="themes-rail" id="pluginsGrid"></div>
+    </div>
     <p style="margin-top:24px"><a class="btn btn--ghost" href="https://kinotvapp.github.io/kino-plugins/">Guía completa para escribir un plugin →</a></p>
   </div></section>
   <section id="temas"><div class="wrap">
     <div class="kicker">Apariencia</div>
     <h2 class="display">Elige tu <em>tema</em></h2>
-    <p style="margin-top:20px;max-width:38em">Los temas también son plugins: la comunidad los publica en GitHub con la etiqueta <code>kino-plugin</code> y cambian el logo, el fondo y los colores de toda la app. Pruébalos aquí antes de instalarlos.</p>
+    <p style="margin-top:20px;max-width:42em">Un tema es un plugin que se instala en la app Kino y le cambia el aspecto completo —logo, fondo y colores— en el celular y en la TV. La comunidad los publica en GitHub con la etiqueta <code>kino-plugin</code>. Aquí puedes probar una muestra en el propio sitio web.</p>
 
     <div class="theme-stage" id="themeStage" data-theme="classic" data-base="">
       <div class="stage-bg">
@@ -130,8 +137,8 @@
     </div>
 
     <div class="themes-toolbar" id="themesStatus" aria-live="polite"></div>
-    <div class="themes-grid" id="themesGrid"></div>
-    <p style="margin-top:24px"><a class="btn btn--ghost" href="https://kinotvapp.github.io/kino-plugins/theme-creator/">Crea tu propio tema →</a></p>
+    <div class="themes-rail" id="themesGrid"></div>
+    <p class="themes-links" style="margin-top:24px"><a class="btn btn--ghost" href="https://kinotvapp.github.io/kino-plugins/theme-creator/">Crea tu propio tema →</a><a class="themes-all" href="https://github.com/topics/kino-plugin">Ver todos los temas →</a></p>
   </div></section>
   <section id="comunidad"><div class="wrap">
     <div class="frame community">
@@ -167,7 +174,7 @@
   </main>
   <footer><div class="wrap">
     <span class="site-logo" id="siteLogoFooter"><img src="assets/kino-tv-logo.svg" alt="Kino"></span>
-    <nav><a href="#inicio">Inicio</a><a href="#plugins">Plugins</a><a href="#temas">Temas</a><a href="#comunidad">Comunidad</a><a href="#ayuda">Ayuda</a><a href="https://kinoverse.app/tv/">Kino en la web</a><a href="https://github.com/kinotvapp/kino-light">GitHub</a></nav>
+    <nav><a href="#inicio">Inicio</a><a href="#plugins">Plugins</a><a href="#temas">Temas</a><a href="#comunidad">Comunidad</a><a href="#ayuda">Ayuda</a><a href="https://kinoverse.app/tv/">Kino en la web</a><a href="https://github.com/kinotvapp/kino-light">GitHub</a><a href="/privacidad/">Privacidad</a><a href="/borrar-cuenta/">Borrar cuenta</a></nav>
     <p>Código en <a href="https://github.com/kinotvapp/kino-light">kinotvapp/kino-light</a> · Apache-2.0. Kino no aloja contenido ni apoya la piratería; los plugins son responsabilidad de quien los publica.</p>
   </div></footer>
 </body>
