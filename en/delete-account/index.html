@@ -44,7 +44,7 @@
 <h2>What is kept</h2>
 <ul>
 <li>Gifts and purchases you paid for stay with their receivers or authors, without your identity.</li>
-<li>Only an encrypted marker is kept (an HMAC id that identifies nobody), so the welcome gift cannot be claimed twice.</li>
+<li>Of your account, after you delete it, only a keyed hash (HMAC) of its identifier and the date of the deletion are kept, which do not reveal who you are: they stop the Kinos welcome gift from being claimed twice and stop another of your devices with the old link from recreating the account. They hold no name, no Telegram account and no history. Moderation records of the Telegram group (warnings for spam or abuse) are also kept, to prevent abuse. Crash reports already sent are removed by age, and Analytics data already sent follows Google's retention.</li>
 <li>Error reports are not tied to an account and are removed by age.</li>
 <li>Data that lives only on your device is removed by uninstalling the app.</li>
 </ul>

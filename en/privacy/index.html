@@ -38,7 +38,7 @@
 <p><strong>Notifications (Firebase Cloud Messaging).</strong> For announcements from the app and from plugins you installed, the device subscribes to topics (one per language and one per plugin). You can refuse the notification permission or mute each channel.</p>
 <p><strong>Telegram validation (only if you do it).</strong> To install community plugins you are asked to link Telegram once. The bot's server keeps your Telegram ID and username and the devices linked to you, to recognise you. It is not needed for the Kino Verse store or your own lists.</p>
 <p><strong>Kinos.</strong> Kinos are an in-app coin earned by watching; they cannot be bought or exchanged for money. The Kinos service keeps a public key of your device, your balance and history, watch-time reports, gifts and theme purchases made with Kinos. Gifts you gave remain with the receiver as an amount, without your identity.</p>
-<p><strong>Plugins.</strong> Each plugin you install may connect to the sites it declared, which you saw and accepted when installing it (for example TMDB, Internet Archive or your own server). Those services receive what your request requires and have their own policies. Kino Verse does not receive that data.</p>
+<p><strong>Plugins.</strong> Each plugin you install may connect to the sites it declared, which you saw and accepted when installing it (for example TMDB, Internet Archive or your own server). Those services receive what your request requires and have their own policies. Kino Verse does not receive that data, except in plugins run by the developer itself (for example Kino Social, if you install it from the community store): their data is handled and deleted inside that plugin.</p>
 <p><strong>On your device.</strong> History, favorites, settings, downloads, backups and your lists are stored on the device. Sync between your devices, if you turn it on, goes through the sync plugin you chose.</p>
 <h2>3. Who it is shared with</h2>
 <p>It is not sold or shared with advertisers. Data goes only to the providers that make the app work: Google (Firebase) and the developer's own server (error reports, validation and Kinos), and the services you choose through plugins.</p>
@@ -50,7 +50,7 @@
 <li>On the web: <a href="https://kinotvapp.github.io/borrar-cuenta">https://kinotvapp.github.io/borrar-cuenta</a></li>
 <li>From Telegram: the <code>/borrarcuenta</code> command in Kino's bot.</li>
 </ul>
-<p>When you delete your account, only a technical marker is kept: an encrypted identifier that does not reveal who you are, so the Kinos welcome gift cannot be claimed twice. It holds no name, no Telegram account and no history.</p>
+<p>Of your account, after you delete it, only a keyed hash (HMAC) of its identifier and the date of the deletion are kept, which do not reveal who you are: they stop the Kinos welcome gift from being claimed twice and stop another of your devices with the old link from recreating the account. They hold no name, no Telegram account and no history. Moderation records of the Telegram group (warnings for spam or abuse) are also kept, to prevent abuse. Crash reports already sent are removed by age, and Analytics data already sent follows Google's retention.</p>
 <p>Error reports are not tied to an account and are removed by age. Data that lives only on your device is deleted by uninstalling the app or from system Settings.</p>
 <h2>6. Children</h2>
 <p>The app is not directed at children under 13 and does not knowingly collect their data.</p>
