@@ -3,11 +3,14 @@ import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 const fails = [], fail = (m) => fails.push(m);
 const pages = ['index.html', 'en/index.html'];
+const guides = ['instalar/index.html', 'en/install/index.html'];
+// Every download the landing offers: both languages and both guides must carry the same file.
+const downloads = [/https:[^"]*Setup-x64\.exe/, /https:[^"]*\.AppImage/, /https:[^"]*\.dmg/, /https:[^"]*\.ipk/];
 const css = existsSync('styles.css') ? readFileSync('styles.css', 'utf8') : '';
 for (const f of ['styles.css', 'app.js']) if (!existsSync(f)) fail(`missing file: ${f}`);
 if (/url\(\s*['"]?https?:/i.test(css)) fail('styles.css: external url(http...)');
 const ids = {};
-for (const p of pages) {
+for (const p of [...pages, ...guides]) {
   if (!existsSync(p)) { fail(`missing page: ${p}`); continue; }
   const html = readFileSync(p, 'utf8');
   for (const m of html.matchAll(/\b(?:src|href)\s*=\s*["']([^"']*)["']/gi)) {
@@ -24,8 +27,13 @@ for (const p of pages) {
   for (const s of ['github.com/kinotvapp/kino-light/releases/latest/download/kino.apk', '7702264', '7098318', 't.me/Kinoapptv'])
     if (!html.includes(s)) fail(`${p}: missing ${s}`);
   if (/xuper/i.test(html)) fail(`${p}: contains "xuper"`);
-  for (const id of ['inicio', 'que-es', 'plugins', 'comunidad', 'descargar', 'ayuda'])
+  const wanted = guides.includes(p) ? ['android', 'windows', 'mac', 'linux', 'webos'] : ['inicio', 'que-es', 'plugins', 'comunidad', 'descargar', 'ayuda'];
+  for (const id of wanted)
     if (!ids[p].includes(id)) fail(`${p}: missing section id ${id}`);
+}
+for (const re of downloads) {
+  const found = [...pages, ...guides].map((p) => existsSync(p) && readFileSync(p, 'utf8').match(re)?.[0]);
+  if (!found[0] || found.some((u) => u !== found[0])) fail(`download differs or is missing ${re}: ${found.join(' | ')}`);
 }
 if (ids[pages[0]] && ids[pages[1]] && ids[pages[0]].join() !== ids[pages[1]].join())
   fail(`section ids differ: [${ids[pages[0]]}] vs [${ids[pages[1]]}]`);

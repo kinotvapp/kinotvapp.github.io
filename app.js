@@ -14,7 +14,7 @@ $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
   const text = b.dataset.copy;
   try { await navigator.clipboard.writeText(text); }
   catch (_) { // old TV browsers / http: leave the code selected so it can be copied by hand
-    const c = b.closest('.code-row')?.querySelector('code');
+    const c = b.closest('.code-row,.cmd')?.querySelector('code');
     if (c) getSelection().selectAllChildren(c);
   }
   const old = b.textContent;

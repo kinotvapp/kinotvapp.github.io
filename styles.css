@@ -40,7 +40,7 @@ section{padding:104px 0;position:relative}
 .nav-links{display:flex;gap:28px;margin-left:auto;font-size:.95rem}
 .nav-links a{text-decoration:none;color:var(--mut);white-space:nowrap}
 .nav-links a:hover{color:var(--paper)}
-.nav-end{display:flex;align-items:center;gap:18px}
+.nav-end{display:flex;align-items:center;gap:18px;margin-left:auto}
 .nav-links+.nav-end{margin-left:0}
 .nav-end>a:not(.btn){color:var(--mut);text-decoration:none;font-size:.95rem;display:flex}
 .nav-end>a:not(.btn):hover{color:var(--paper)}
@@ -256,5 +256,36 @@ section{padding:72px 0}
 @media(max-width:560px){.grid3{grid-template-columns:1fr}.tile{min-height:120px;padding:14px;font-size:1rem}.tile svg{width:90px;height:90px}.code-row code{font-size:1.4rem}.nav .wrap{gap:12px}
 .stage-row{grid-template-columns:repeat(3,1fr)}.stage-foot{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}html.js .reveal{opacity:1;transform:none}h1.display,.hero .lead,.hero .btns,.hero small,.hero .kicker,.hero-art{opacity:1!important;transform:none!important}}
-.wrap>*,.grid3>*,.grid2>*,.split>*,.faq>*,.hero .wrap>*{min-width:0}
+/* ---------- platforms and the install guide ---------- */
+.platforms-title{font-size:1.4rem;font-weight:600;margin:56px 0 18px}
+.platforms{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.platform{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:24px}
+.platform h3{margin:0}
+.platform .btn{margin-top:auto}
+.guide-top{padding-top:64px;padding-bottom:24px}
+.guide-top h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:600;letter-spacing:-.01em;line-height:1.1;margin-bottom:16px}
+.guide-top .chips{margin-top:28px}
+a.chip{text-decoration:none}
+a.chip:hover{color:var(--paper);border-color:var(--line)}
+.guide{padding:48px 0}
+.guide .wrap{display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:start}
+.guide-head h2{font-size:1.9rem;font-weight:600;line-height:1.2;margin-bottom:12px}
+.guide .steps+h3{margin-top:32px}
+.guide .frame>.steps:first-child{margin-top:-12px}
+.steps{margin:0;padding-left:1.4em}
+.steps li,.trouble li{margin:12px 0;color:var(--mut);padding-left:.3em}
+.steps li::marker{color:var(--paper);font-weight:600}
+.guide b{color:var(--paper);font-weight:600}
+.guide .code-row{max-width:320px}
+.cmd{display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.3);border:1px solid var(--line-soft);border-radius:10px;padding:8px 8px 8px 16px;margin:12px 0}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;color:var(--paper);font-size:.9rem;padding:6px 0;user-select:all}
+.cmd .btn{padding:8px 14px;font-size:.85rem;flex:none}
+.guide .note{margin-top:24px}
+.trouble{margin-top:24px;border-top:1px solid var(--line-soft);padding-top:18px}
+.trouble summary{cursor:pointer;font-weight:600}
+.trouble ul{margin:8px 0 0;padding-left:1.2em}
+.guide-help{padding-top:16px;padding-bottom:72px}
+@media(max-width:959px){.platforms{grid-template-columns:repeat(2,1fr)}.guide .wrap{grid-template-columns:1fr;gap:24px}}
+@media(max-width:480px){.platforms{grid-template-columns:1fr}.guide .frame{padding:22px 18px}}
+.wrap>*,.grid3>*,.grid2>*,.split>*,.faq>*,.hero .wrap>*,.guide .wrap>*{min-width:0}
 :focus-visible{outline:2px solid var(--red-hi);outline-offset:2px}

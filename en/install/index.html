@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install Kino on Android, Windows, Mac, Linux and LG</title>
+  <meta name="description" content="Downloads and instructions to install Kino on Android, Fire TV, Windows, Mac, Linux and LG webOS TVs.">
+  <link rel="canonical" href="https://kinoverse.app/en/install/">
+  <link rel="alternate" hreflang="es" href="https://kinoverse.app/instalar/">
+  <link rel="alternate" hreflang="en" href="https://kinoverse.app/en/install/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kinoverse.app/en/install/">
+  <meta property="og:title" content="Install Kino on Android, Windows, Mac, Linux and LG">
+  <meta property="og:description" content="Downloads and instructions to install Kino on Android, Fire TV, Windows, Mac, Linux and LG webOS TVs.">
+  <meta property="og:image" content="https://kinoverse.app/assets/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../styles.css?v=8">
+  <script src="../../app.js?v=8" defer></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a href="/en/"><span class="site-logo"><img src="../../assets/kino-tv-logo.svg" alt="Kino"></span></a>
+      <div class="nav-end">
+        <a href="/instalar/">Español</a>
+        <a class="btn btn--primary" href="/en/">Home</a>
+      </div>
+    </div>
+  </header>
+  <main>
+  <div class="wrap guide-top">
+    <h1>Install Kino</h1>
+    <p>Choose your device. Kino tells you inside the app when a new version is out.</p>
+    <nav class="chips" aria-label="Devices"><a class="chip" href="#android">Android and TV</a><a class="chip" href="#windows">Windows</a><a class="chip" href="#mac">Mac</a><a class="chip" href="#linux">Linux</a><a class="chip" href="#webos">LG webOS</a></nav>
+  </div>
+  <section id="android" class="guide"><div class="wrap">
+    <div class="guide-head"><h2>Android, Android TV and Fire TV</h2><p>The same APK works on phones, tablets and TVs.</p><div class="btns"><a class="btn btn--primary" href="https://github.com/kinotvapp/kino-light/releases/latest/download/kino.apk">Download APK</a></div></div>
+    <div class="frame"><h3>On a phone or tablet</h3><ol class="steps"><li>Download the APK and open it.</li><li>If Android asks, allow installing apps from your browser.</li><li>Tap <b>Install</b> and open Kino.</li></ol><h3>On the TV</h3><ol class="steps"><li>Install the <b>Downloader</b> app from your TV's store.</li><li>Let Downloader install unknown apps, in the TV's settings.</li><li>Type this code in the URL field and press <b>Go</b>:<div class="code-row"><code>7702264</code><button class="btn btn--primary" data-copy="7702264" data-done="Copied!">Copy</button></div>If it does not respond, use the backup:<div class="code-row"><code>7098318</code><button class="btn btn--primary" data-copy="7098318" data-done="Copied!">Copy</button></div></li><li>Accept the installation and open Kino.</li></ol></div>
+  </div></section>
+  <section id="windows" class="guide"><div class="wrap">
+    <div class="guide-head"><h2>Windows</h2><p>Windows 10 or 11, 64-bit. No administrator rights needed. 195 MB.</p><div class="btns"><a class="btn btn--primary" href="https://github.com/kinotvapp/kino-light/releases/download/desktop-latest/Kino-TV-1.0.0-Setup-x64.exe">Download for Windows</a></div></div>
+    <div class="frame"><ol class="steps"><li>Download the installer and open it.</li><li>If you see “Windows protected your PC”, click <b>More info</b> and then <b>Run anyway</b>. It appears because the installer is not digitally signed yet.</li><li>Follow the installer and open <b>Kino TV</b>.</li></ol><details class="trouble"><summary>If something fails</summary><ul><li><b>The browser holds the download:</b> in the downloads list, choose to keep the file.</li><li><b>Smart App Control blocks it with no way around:</b> that Windows 11 protection does not accept unsigned apps. Use Kino on your phone or TV meanwhile.</li></ul></details></div>
+  </div></section>
+  <section id="mac" class="guide"><div class="wrap">
+    <div class="guide-head"><h2>Mac</h2><p>Mac with an Apple chip (M1 or later) and macOS 11 or newer. It does not run on Intel Macs. 197 MB.</p><div class="btns"><a class="btn btn--primary" href="https://github.com/kinotvapp/kino-light/releases/download/desktop-latest/Kino-TV-mac-arm64.dmg">Download for Mac</a></div></div>
+    <div class="frame"><h3>The easiest way: with Terminal</h3><ol class="steps"><li>Open the <b>Terminal</b> app.</li><li>Paste this command and press Enter. It downloads Kino TV, checks the file and installs it in Applications.<div class="cmd"><code>curl -fsSL https://github.com/kinotvapp/kino-light/releases/download/desktop-latest/install-kino-tv.sh | sh</code><button class="btn btn--ghost" data-copy="curl -fsSL https://github.com/kinotvapp/kino-light/releases/download/desktop-latest/install-kino-tv.sh | sh" data-done="Copied!">Copy</button></div></li><li>Open <b>Kino TV</b> from Applications.</li></ol><h3>With the downloaded file</h3><ol class="steps"><li>Open the <code>.dmg</code> and drag <b>Kino TV</b> to Applications.</li><li>Open it. macOS will block it the first time, because it is not certified by Apple yet.</li><li>Go to <b>System Settings ▸ Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</li></ol></div>
+  </div></section>
+  <section id="linux" class="guide"><div class="wrap">
+    <div class="guide-head"><h2>Linux</h2><p>64-bit PC (x86_64) with Ubuntu 22.04 or later, Debian 12, Fedora, Arch, Linux Mint 21 or similar. 230 MB.</p><div class="btns"><a class="btn btn--primary" href="https://github.com/kinotvapp/kino-light/releases/download/desktop-latest/Kino-TV-1.0.0-linux-x86_64.AppImage">Download AppImage</a></div></div>
+    <div class="frame"><ol class="steps"><li>Download the AppImage and keep it in a folder you own, such as <code>~/Applications</code>. That lets Kino TV update itself.</li><li>In that folder, make it executable:<div class="cmd"><code>chmod +x Kino-TV-1.0.0-linux-x86_64.AppImage</code><button class="btn btn--ghost" data-copy="chmod +x Kino-TV-1.0.0-linux-x86_64.AppImage" data-done="Copied!">Copy</button></div>You can also do it in the file's properties: “Allow executing file as program”.</li><li>Double-click it to open.</li></ol><details class="trouble"><summary>If something fails</summary><ul><li><b>It does not open or mentions <code>fusermount</code>:</b> install <code>fuse3</code>.<div class="cmd"><code>sudo apt install fuse3</code><button class="btn btn--ghost" data-copy="sudo apt install fuse3" data-done="Copied!">Copy</button></div>On Fedora: <code>sudo dnf install fuse3</code>. On Arch: <code>sudo pacman -S fuse3</code>.</li><li><b>Cannot install fuse3?</b> Open it like this:<div class="cmd"><code>./Kino-TV-1.0.0-linux-x86_64.AppImage --appimage-extract-and-run</code><button class="btn btn--ghost" data-copy="./Kino-TV-1.0.0-linux-x86_64.AppImage --appimage-extract-and-run" data-done="Copied!">Copy</button></div></li></ul></details></div>
+  </div></section>
+  <section id="webos" class="guide"><div class="wrap">
+    <div class="guide-head"><h2>LG webOS</h2><p>You need Kino on an Android phone, because the TV shows what the phone does. You also need a computer, only to install it, and a free LG account. All on the same network.</p><div class="btns"><a class="btn btn--primary" href="https://github.com/kinotvapp/kinoverse-webos/releases/download/v0.2.1/com.kinotvapp.kino_0.2.1_all.ipk">Download IPK</a></div></div>
+    <div class="frame"><h3>1. Prepare the TV</h3><ol class="steps"><li>Create an account at <a href="https://webostv.developer.lge.com">webostv.developer.lge.com</a>.</li><li>On the TV, install <b>Developer Mode</b> from the LG Content Store and sign in.</li><li>Turn on <b>Dev Mode Status</b> and accept the restart.</li><li>Open Developer Mode again and turn on <b>Key Server</b>. Keep the <b>IP</b> and the <b>Passphrase</b> in view.</li></ol><h3>2. Connect the computer</h3><ol class="steps"><li>Install <a href="https://nodejs.org">Node.js</a> (LTS version).</li><li>Open a terminal (PowerShell on Windows) and install LG's tools:<div class="cmd"><code>npm install -g @webos-tools/cli</code><button class="btn btn--ghost" data-copy="npm install -g @webos-tools/cli" data-done="Copied!">Copy</button></div></li><li>Register the TV. Replace <code>192.168.1.50</code> with your TV's IP:<div class="cmd"><code>ares-setup-device -a lg -i &quot;host=192.168.1.50&quot; -i &quot;port=9922&quot; -i &quot;username=prisoner&quot;</code><button class="btn btn--ghost" data-copy="ares-setup-device -a lg -i &quot;host=192.168.1.50&quot; -i &quot;port=9922&quot; -i &quot;username=prisoner&quot;" data-done="Copied!">Copy</button></div></li><li>Get the key and type the Passphrase exactly as the TV shows it:<div class="cmd"><code>ares-novacom --device lg --getkey</code><button class="btn btn--ghost" data-copy="ares-novacom --device lg --getkey" data-done="Copied!">Copy</button></div></li></ol><h3>3. Install and pair</h3><ol class="steps"><li>Download the IPK. In the terminal, go to its folder and run:<div class="cmd"><code>ares-install --device lg com.kinotvapp.kino_0.2.1_all.ipk</code><button class="btn btn--ghost" data-copy="ares-install --device lg com.kinotvapp.kino_0.2.1_all.ipk" data-done="Copied!">Copy</button></div></li><li>Open <b>kinoverse</b> on the TV.</li><li>On the phone, open Kino ▸ <b>⋮</b> ▸ <b>Send to the TV</b> and type the five-digit code on the TV.</li></ol><p class="note"><b>Developer Mode expires.</b> Before its counter reaches zero, open it on the TV and press <b>Extend</b>. If it expires, the TV removes the app and you have to install it again.</p><details class="trouble"><summary>If something fails</summary><ul><li><b>It does not connect:</b> check that <b>Key Server</b> is on and that the TV and the computer are on the same network.</li><li><b>The Passphrase is rejected:</b> turn <b>Key Server</b> off and on to get a new one.</li><li><b>The code does not pair:</b> keep Kino open on the phone, on the same network as the TV.</li></ul></details></div>
+  </div></section>
+  <div class="wrap guide-help"><p>Still stuck? Write to us on <a href="https://t.me/Kinoapptv">Telegram</a>.</p></div>
+  </main>
+  <footer><div class="wrap">
+    <span class="site-logo"><img src="../../assets/kino-tv-logo.svg" alt="Kino"></span>
+    <nav><a href="/en/">Home</a><a href="https://github.com/kinotvapp/kino-light">GitHub</a><a href="/en/privacy/">Privacy</a><a href="https://t.me/Kinoapptv">Telegram</a></nav>
+  </div></footer>
+</body>
+</html>
