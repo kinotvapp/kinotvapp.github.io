@@ -5,7 +5,7 @@ const fails = [], fail = (m) => fails.push(m);
 const pages = ['index.html', 'en/index.html'];
 const guides = ['instalar/index.html', 'en/install/index.html'];
 // Every download the landing offers: both languages and both guides must carry the same file.
-const downloads = [/https:[^"]*Setup-x64\.exe/, /https:[^"]*\.AppImage/, /https:[^"]*\.dmg/, /https:[^"]*\.ipk/];
+const downloads = [/https:[^"]*Setup-x64\.exe/, /https:[^"]*\.AppImage/, /https:[^"]*\.dmg/, /https:[^"]*\.ipk/, /https:[^"]*\.wgt/];
 const css = existsSync('styles.css') ? readFileSync('styles.css', 'utf8') : '';
 for (const f of ['styles.css', 'app.js']) if (!existsSync(f)) fail(`missing file: ${f}`);
 if (/url\(\s*['"]?https?:/i.test(css)) fail('styles.css: external url(http...)');
@@ -27,7 +27,7 @@ for (const p of [...pages, ...guides]) {
   for (const s of ['github.com/kinotvapp/kino-light/releases/latest/download/kino.apk', '7702264', '7098318', 't.me/Kinoapptv'])
     if (!html.includes(s)) fail(`${p}: missing ${s}`);
   if (/xuper/i.test(html)) fail(`${p}: contains "xuper"`);
-  const wanted = guides.includes(p) ? ['android', 'windows', 'mac', 'linux', 'webos'] : ['inicio', 'que-es', 'plugins', 'comunidad', 'descargar', 'ayuda'];
+  const wanted = guides.includes(p) ? ['android', 'windows', 'mac', 'linux', 'webos', 'samsung'] : ['inicio', 'que-es', 'plugins', 'comunidad', 'descargar', 'ayuda'];
   for (const id of wanted)
     if (!ids[p].includes(id)) fail(`${p}: missing section id ${id}`);
 }
