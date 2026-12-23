@@ -258,7 +258,7 @@ section{padding:72px 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}html.js .reveal{opacity:1;transform:none}h1.display,.hero .lead,.hero .btns,.hero small,.hero .kicker,.hero-art{opacity:1!important;transform:none!important}}
 /* ---------- platforms and the install guide ---------- */
 .platforms-title{font-size:1.4rem;font-weight:600;margin:56px 0 18px}
-.platforms{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .platform{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:24px}
 .platform h3{margin:0}
 .platform .btn{margin-top:auto}
@@ -285,7 +285,7 @@ a.chip:hover{color:var(--paper);border-color:var(--line)}
 .trouble summary{cursor:pointer;font-weight:600}
 .trouble ul{margin:8px 0 0;padding-left:1.2em}
 .guide-help{padding-top:16px;padding-bottom:72px}
-@media(max-width:959px){.platforms{grid-template-columns:repeat(2,1fr)}.platform:last-child{grid-column:1/-1}.guide .wrap{grid-template-columns:1fr;gap:24px}}
+@media(max-width:959px){.platforms{grid-template-columns:repeat(2,1fr)}.guide .wrap{grid-template-columns:1fr;gap:24px}}
 @media(max-width:480px){.platforms{grid-template-columns:1fr}.guide .frame{padding:22px 18px}}
 .wrap>*,.grid3>*,.grid2>*,.split>*,.faq>*,.hero .wrap>*,.guide .wrap>*{min-width:0}
 :focus-visible{outline:2px solid var(--red-hi);outline-offset:2px}

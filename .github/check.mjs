@@ -27,7 +27,7 @@ for (const p of [...pages, ...guides]) {
   for (const s of ['github.com/kinotvapp/kino-light/releases/latest/download/kino.apk', '7702264', '7098318', 't.me/Kinoapptv'])
     if (!html.includes(s)) fail(`${p}: missing ${s}`);
   if (/xuper/i.test(html)) fail(`${p}: contains "xuper"`);
-  const wanted = guides.includes(p) ? ['android', 'windows', 'mac', 'linux', 'webos', 'samsung'] : ['inicio', 'que-es', 'plugins', 'comunidad', 'descargar', 'ayuda'];
+  const wanted = guides.includes(p) ? ['android', 'windows', 'mac', 'linux', 'webos', 'samsung', 'vidaa'] : ['inicio', 'que-es', 'plugins', 'comunidad', 'descargar', 'ayuda'];
   for (const id of wanted)
     if (!ids[p].includes(id)) fail(`${p}: missing section id ${id}`);
 }

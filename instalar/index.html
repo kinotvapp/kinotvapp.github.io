@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Instalar Kino en Android, Windows, Mac, Linux, LG y Samsung</title>
-  <meta name="description" content="Descargas e instrucciones para instalar Kino en Android, Fire TV, Windows, Mac, Linux y TV LG o Samsung.">
+  <title>Instalar Kino en Android, Windows, Mac, Linux, LG, Samsung y VIDAA</title>
+  <meta name="description" content="Descargas e instrucciones para instalar Kino en Android, Fire TV, Windows, Mac, Linux y TV LG, Samsung o Hisense.">
   <link rel="canonical" href="https://kinoverse.app/instalar/">
   <link rel="alternate" hreflang="es" href="https://kinoverse.app/instalar/">
   <link rel="alternate" hreflang="en" href="https://kinoverse.app/en/install/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kinoverse.app/instalar/">
-  <meta property="og:title" content="Instalar Kino en Android, Windows, Mac, Linux, LG y Samsung">
-  <meta property="og:description" content="Descargas e instrucciones para instalar Kino en Android, Fire TV, Windows, Mac, Linux y TV LG o Samsung.">
+  <meta property="og:title" content="Instalar Kino en Android, Windows, Mac, Linux, LG, Samsung y VIDAA">
+  <meta property="og:description" content="Descargas e instrucciones para instalar Kino en Android, Fire TV, Windows, Mac, Linux y TV LG, Samsung o Hisense.">
   <meta property="og:image" content="https://kinoverse.app/assets/og-image.png">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -33,7 +33,7 @@
   <div class="wrap guide-top">
     <h1>Instala Kino</h1>
     <p>Elige tu aparato. Kino avisa dentro de la app cuando hay una versión nueva.</p>
-    <nav class="chips" aria-label="Aparatos"><a class="chip" href="#android">Android y TV</a><a class="chip" href="#windows">Windows</a><a class="chip" href="#mac">Mac</a><a class="chip" href="#linux">Linux</a><a class="chip" href="#webos">LG webOS</a><a class="chip" href="#samsung">Samsung</a></nav>
+    <nav class="chips" aria-label="Aparatos"><a class="chip" href="#android">Android y TV</a><a class="chip" href="#windows">Windows</a><a class="chip" href="#mac">Mac</a><a class="chip" href="#linux">Linux</a><a class="chip" href="#webos">LG webOS</a><a class="chip" href="#samsung">Samsung</a><a class="chip" href="#vidaa">VIDAA (Hisense)</a></nav>
   </div>
   <section id="android" class="guide"><div class="wrap">
     <div class="guide-head"><h2>Android, Android TV y Fire TV</h2><p>El mismo APK sirve para el celular, la tablet y la TV.</p><div class="btns"><a class="btn btn--primary" href="https://github.com/kinotvapp/kino-light/releases/latest/download/kino.apk">Descargar APK</a></div></div>
@@ -58,6 +58,10 @@
   <section id="samsung" class="guide"><div class="wrap">
     <div class="guide-head"><h2>Samsung</h2><p>Para TV Samsung de 2018 en adelante (Tizen 4.0 o posterior). Necesitas Kino en un celular Android, porque la TV muestra lo que hace el celular, y una cuenta gratuita de Samsung. Todo en la misma red. No hace falta computador.</p><div class="btns"><a class="btn btn--primary" href="https://github.com/kinotvapp/kinoverse-webos/releases/download/tizen-v0.1.2/kinoverse_0.1.2.wgt">Descargar WGT</a></div></div>
     <div class="frame"><h3>1. Prepara la TV</h3><ol class="steps"><li>En el celular, mira su dirección <b>IP</b> en los detalles de la red wifi.</li><li>En la TV, abre <b>Apps</b> y entra a <b>Ajustes de aplicaciones</b>.</li><li>Escribe <b>12345</b> con el control. Se abre una ventana.</li><li>Enciende <b>Developer mode</b>, escribe la IP del celular en <b>Host PC IP</b> y acepta.</li><li>Reinicia la TV.</li></ol><h3>2. Instala la app desde el celular</h3><ol class="steps"><li>Descarga el WGT en el celular, con el botón de esta página.</li><li>Instala <a href="https://github.com/Apps2Samsung/Apps2Samsung/releases/latest">Apps2Samsung</a>: es el archivo que termina en <b>-android.apk</b>. Es una app gratuita de la comunidad, no es de Kino ni de Samsung.</li><li>Ábrela, elige tu TV y luego <b>Instalar un archivo</b>. Busca el WGT que descargaste.</li><li>La primera vez te pide entrar a tu cuenta de Samsung, para crear el certificado de tu TV.</li></ol><h3>3. Empareja</h3><ol class="steps"><li>Abre <b>kinoverse</b> en la TV.</li><li>En el celular, abre Kino ▸ <b>⋮</b> ▸ <b>Enviar a la TV</b> y escribe en la TV el código de cinco números.</li></ol><p class="note"><b>No se actualiza sola.</b> Cuando salga una versión nueva, descarga el WGT e instálalo otra vez con Apps2Samsung.</p><details class="trouble"><summary>Si algo falla</summary><ul><li><b>No encuentra la TV:</b> revisa que el celular y la TV estén en la misma red, y que <b>Host PC IP</b> sea la IP actual del celular.</li><li><b>Dice que necesita un Tizen más nuevo:</b> tu TV es anterior a 2018 y esta app no funciona en ella.</li><li><b>Prefieres usar el computador:</b> Apps2Samsung también existe para Windows, Mac y Linux. En ese caso, escribe en la TV la IP del computador.</li><li><b>El código no empareja:</b> deja Kino abierto en el celular, en la misma red que la TV.</li></ul></details></div>
+  </div></section>
+  <section id="vidaa" class="guide"><div class="wrap">
+    <div class="guide-head"><h2>VIDAA (Hisense)</h2><p>En los TV con VIDAA no se instala nada: Kino se abre en el navegador de la TV. Necesitas Kino en un celular Android, porque la TV muestra lo que hace el celular. Los dos en la misma red wifi.</p></div>
+    <div class="frame"><h3>1. Prepara el celular</h3><ol class="steps"><li>Abre Kino ▸ <b>⋮</b> ▸ <b>Enviar a la TV</b>.</li><li>Enciende <b>Servir de proxy para la app web de la TV</b> y deja <b>Red local</b>. Aparece un código de cinco números.</li><li>Baja las notificaciones del celular. La de Kino muestra la <b>Dirección</b>, parecida a <code>http://192.168.1.50:8765</code>.</li></ol><h3>2. Abre Kino en la TV</h3><ol class="steps"><li>En la TV, abre el <b>navegador</b>. Está entre las aplicaciones.</li><li>Escribe la dirección completa de tu celular, con <code>http://</code> y el número del final.</li><li>Escribe el código de cinco números y elige tu perfil.</li><li>Guarda la página en los favoritos del navegador, para no escribirla otra vez.</li></ol><p class="note"><b>Es nueva: todavía no la hemos probado en un TV Hisense.</b> Necesita un navegador reciente, como el de VIDAA U6 o posterior. Los canales protegidos (DRM) no se ven de esta forma. Si la pruebas, cuéntanos en Telegram qué modelo tienes.</p><details class="trouble"><summary>Si algo falla</summary><ul><li><b>La página no abre:</b> revisa que la dirección empiece por <code>http://</code> y no por <code>https://</code>, y que la TV y el celular estén en la misma red.</li><li><b>Antes abría y ya no:</b> la dirección del celular pudo cambiar. Mírala otra vez en la notificación de Kino.</li><li><b>La pantalla sale en blanco:</b> el navegador de tu TV es muy antiguo. Actualiza la TV desde sus ajustes.</li><li><b>El código no sirve:</b> dura pocos minutos y se usa una sola vez. Pide otro en <b>Enviar a la TV</b>.</li></ul></details></div>
   </div></section>
   <div class="wrap guide-help"><p>¿Sigues con problemas? Escríbenos en <a href="https://t.me/Kinoapptv">Telegram</a>.</p></div>
   </main>
