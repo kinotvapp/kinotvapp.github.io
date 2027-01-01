@@ -55,6 +55,10 @@ section{padding:104px 0;position:relative}
 .btn--ghost{border-color:var(--line);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .btn--ghost:hover{border-color:rgba(255,255,255,.4)}
 .nav .btn{padding:9px 20px}
+.btn--play{background:#fff;color:#111}
+.btn--play:hover{background:#e9e9ec}
+.btn--play img{display:block}
+.guide .btns{display:flex;flex-wrap:wrap;gap:12px}
 
 /* ---------- headings ---------- */
 .kicker{color:var(--red-hi);font:600 .95rem var(--font);margin-bottom:14px;display:block}
@@ -88,10 +92,11 @@ h2.display{font-size:clamp(2.1rem,4.4vw,3.2rem)}
 .hero small{display:block;margin-top:24px;color:var(--mut);font-size:.9rem}
 .hero-code{margin-top:22px}
 .hc-label{display:block;color:var(--mut);font-size:.9rem;margin-bottom:10px}
-.hc-row{display:flex;gap:12px;flex-wrap:wrap}
-.hc{display:inline-flex;align-items:stretch;background:var(--glass);border:1px solid var(--line-soft);border-radius:10px;overflow:hidden}
-.hc code{font:600 1.1rem var(--font);letter-spacing:.08em;color:var(--paper);padding:9px 16px;user-select:all;display:flex;align-items:center}
-.hc-copy{border:0;border-left:1px solid var(--line-soft);background:transparent;color:var(--mut);font:600 .82rem var(--font);padding:0 16px;cursor:pointer;transition:background .2s,color .2s}
+.hc-row{display:flex;gap:10px;flex-wrap:wrap}
+.hc{position:relative;display:inline-flex;align-items:stretch;background:var(--glass);border:1px solid var(--line-soft);border-radius:10px;overflow:hidden}
+.hc code{font:600 1.1rem var(--font);letter-spacing:.08em;color:var(--paper);padding:23px 12px 8px 14px;user-select:all;display:flex;align-items:center}
+.hc-of{position:absolute;inset:7px auto auto 14px;color:var(--mut);font-size:.72rem;line-height:1}
+.hc-copy{border:0;border-left:1px solid var(--line-soft);background:transparent;color:var(--mut);font:600 .8rem var(--font);padding:0 11px;cursor:pointer;transition:background .2s,color .2s}
 .hc-copy:hover{color:var(--paper);background:var(--glass-strong)}
 .hero-art{position:relative;min-height:380px;opacity:0;transform:translateY(18px);animation:hero-in .8s .15s cubic-bezier(.2,.7,.2,1) forwards}
 .hero-art .tv{width:100%;border-radius:var(--radius-hero,12px);border:1px solid var(--line);box-shadow:0 40px 90px rgba(0,0,0,.6);display:block}
@@ -101,6 +106,41 @@ h1.display{opacity:0;animation:hero-in .7s cubic-bezier(.2,.7,.2,1) forwards}
 .hero .lead,.hero .btns,.hero small{opacity:0;animation:hero-in .7s cubic-bezier(.2,.7,.2,1) forwards}
 .hero .lead{animation-delay:.1s}.hero .btns{animation-delay:.18s}.hero small{animation-delay:.24s}
 .hero .kicker{opacity:0;animation:hero-in .6s cubic-bezier(.2,.7,.2,1) forwards}
+
+/* ---------- Google Play: a cinema ticket, the one loud thing on the page ---------- */
+.ticket{--stub:132px;--notch:11px;display:block;max-width:560px;color:var(--on-red,#fff);text-decoration:none;border-radius:16px;
+  filter:drop-shadow(0 16px 38px color-mix(in srgb,var(--red) 42%,transparent));transition:transform .2s}
+.ticket:hover{transform:translateY(-3px)}
+.ticket:active{transform:scale(.985)}
+.ticket-body{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr var(--stub);border-radius:16px;
+  --cut:calc(100% - var(--stub));
+  -webkit-mask:radial-gradient(circle var(--notch) at var(--cut) 0,transparent 97%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--notch) at var(--cut) 100%,transparent 97%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle var(--notch) at var(--cut) 0,transparent 97%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--notch) at var(--cut) 100%,transparent 97%,#000) bottom/100% 51% no-repeat}
+.ticket-main{display:flex;flex-direction:column;justify-content:center;gap:5px;padding:20px 24px;background:linear-gradient(112deg,var(--red),var(--red-hi))}
+.ticket-main b{font:700 1.78rem/1.12 var(--font-display);letter-spacing:-.015em;text-wrap:balance}
+.ticket-main span{font-size:.97rem;line-height:1.4;text-wrap:balance}
+.ticket-stub{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:16px 10px;background:#fff;color:#111;font:700 1.02rem var(--font);border-left:2px dashed rgba(0,0,0,.28)}
+.ticket-stub img{display:block;width:42px;height:46px}
+/* One pass of light when the page opens, and again under the pointer. */
+.ticket-body:after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%);animation:ticket-light 1.1s 1.2s ease-out}
+.ticket:hover .ticket-body:after{animation:ticket-light-again .9s ease-out}
+@keyframes ticket-light{to{transform:translateX(100%)}}
+@keyframes ticket-light-again{to{transform:translateX(100%)}}
+.hero .ticket{margin-bottom:22px;opacity:0;animation:hero-in .7s .16s cubic-bezier(.2,.7,.2,1) forwards}
+.ticket--wide{--stub:220px;max-width:none;margin:36px 0 64px}
+.ticket--wide .ticket-main{padding:34px 40px}
+.ticket--wide .ticket-main b{font-size:clamp(1.6rem,3.4vw,2.5rem)}
+.ticket--wide .ticket-main span{font-size:1.08rem;max-width:38em}
+.ticket--wide .ticket-stub{font-size:1.2rem;gap:12px}
+.ticket--wide .ticket-stub img{width:62px;height:68px}
+.apk-title{font-size:1.5rem;font-weight:600;line-height:1.25;text-wrap:balance}
+@media(max-width:560px){.ticket{--stub:104px}.ticket-main{padding:18px 18px}.ticket-main b{font-size:1.35rem}.ticket-main span{font-size:.9rem}
+.ticket--wide{--stub:112px;margin-bottom:48px}.ticket--wide .ticket-main{padding:22px 20px}.ticket--wide .ticket-main span{font-size:.95rem}.ticket--wide .ticket-stub{font-size:1.02rem}.ticket--wide .ticket-stub img{width:46px;height:50px}}
+@media(max-width:560px){.hero .btns{gap:10px}.hero .btns .btn{flex:1 1 auto;justify-content:center;padding-inline:10px;font-size:.9rem}}
+/* On a phone the three codes are one short list. */
+@media(max-width:560px){.hc-row{flex-direction:column;gap:0;background:var(--glass);border:1px solid var(--line-soft);border-radius:10px;overflow:hidden}
+.hc{border:0;border-radius:0;background:none}.hc+.hc{border-top:1px solid var(--line-soft)}
+.hc-of{position:static;align-self:center;margin-right:auto;padding-left:14px;font-size:.92rem}.hc code{padding:10px 14px}.hc-copy{padding:0 14px}}
 
 /* ---------- stats: a lit, full-bleed ticket strip (different register than the rounded glass cards) ---------- */
 .stats-sec{padding:0}
@@ -255,7 +295,7 @@ section{padding:72px 0}
 }
 @media(max-width:560px){.grid3{grid-template-columns:1fr}.tile{min-height:120px;padding:14px;font-size:1rem}.tile svg{width:90px;height:90px}.code-row code{font-size:1.4rem}.nav .wrap{gap:12px}
 .stage-row{grid-template-columns:repeat(3,1fr)}.stage-foot{flex-direction:column;align-items:flex-start}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}html.js .reveal{opacity:1;transform:none}h1.display,.hero .lead,.hero .btns,.hero small,.hero .kicker,.hero-art{opacity:1!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}html.js .reveal{opacity:1;transform:none}h1.display,.hero .lead,.hero .ticket,.hero .btns,.hero small,.hero .kicker,.hero-art{opacity:1!important;transform:none!important}}
 /* ---------- platforms and the install guide ---------- */
 .platforms-title{font-size:1.4rem;font-weight:600;margin:56px 0 18px}
 .platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}

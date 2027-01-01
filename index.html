@@ -24,7 +24,7 @@
   <meta name="twitter:image" content="https://kinoverse.app/assets/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
   <script src="app.js?v=8" defer></script>
   <script src="themes.js?v=8" defer></script>
 </head>
@@ -48,9 +48,9 @@
         <div class="kicker">Cine, series y TV en vivo</div>
         <h1 class="display">Tu cine,<br><em>a tu manera.</em></h1>
         <p class="lead">Un reproductor para el celular y la TV —el mismo APK en los dos— que trae el contenido desde plugins que tú eliges.</p>
-        <div class="btns"><a class="btn btn--primary" href="https://github.com/kinotvapp/kino-light/releases/latest/download/kino.apk">Descargar Kino</a><a class="btn btn--ghost" href="#que-es">Cómo funciona</a></div>
-        <div class="hero-code"><span class="hc-label">¿Android TV o Fire TV? Código Downloader</span><div class="hc-row"><span class="hc"><code>7702264</code><button class="hc-copy" data-copy="7702264" data-done="¡Copiado!">Copiar</button></span><span class="hc"><code>7311825</code><button class="hc-copy" data-copy="7311825" data-done="¡Copiado!">Copiar</button></span></div></div>
-        <small>Para celular, Android TV y Fire TV</small>
+        <a class="ticket" href="https://play.google.com/store/apps/details?id=app.kinoverse"><span class="ticket-body"><span class="ticket-main"><b>Ya estamos en Google Play</b><span>Búscanos como Kinoverse, en tu celular, tablet o Android TV</span></span><span class="ticket-stub"><img src="assets/google-play.svg" alt="" width="42" height="46">Instalar</span></span></a>
+        <div class="btns"><a class="btn btn--ghost" href="https://github.com/kinotvapp/kino-light/releases/latest/download/kino.apk">Descargar el APK</a><a class="btn btn--ghost" href="#que-es">Cómo funciona</a></div>
+        <div class="hero-code"><span class="hc-label">En la TV, con la app Downloader</span><div class="hc-row"><span class="hc"><span class="hc-of">Principal</span><code>7702264</code><button class="hc-copy" data-copy="7702264" data-done="¡Copiado!" aria-label="Copiar 7702264">Copiar</button></span><span class="hc"><span class="hc-of">Respaldo</span><code>7311825</code><button class="hc-copy" data-copy="7311825" data-done="¡Copiado!" aria-label="Copiar 7311825">Copiar</button></span><span class="hc"><span class="hc-of">Otro respaldo</span><code>7795180</code><button class="hc-copy" data-copy="7795180" data-done="¡Copiado!" aria-label="Copiar 7795180">Copiar</button></span></div></div>
       </div>
       <div class="hero-art">
         <img class="tv" src="assets/shot-tv-home.webp" alt="Home de Kino en la TV">
@@ -154,11 +154,13 @@
     </div>
   </div></section>
   <section id="descargar"><div class="wrap">
+    <div class="kicker">La app</div>
+    <h2 class="display">Descarga <em>Kino</em></h2>
+    <a class="ticket ticket--wide" href="https://play.google.com/store/apps/details?id=app.kinoverse"><span class="ticket-body"><span class="ticket-main"><b>Instálala desde Google Play</b><span>Con un toque, y se actualiza sola. En la tienda se llama Kinoverse: sirve para celular, tablet y Android TV.</span></span><span class="ticket-stub"><img src="assets/google-play.svg" alt="" width="42" height="46">Instalar</span></span></a>
     <div class="split split--even">
       <div class="reveal">
-        <div class="kicker">La app</div>
-        <h2 class="display">Descarga <em>Kino</em></h2>
-        <p>Un solo APK sirve para celular, Android TV y Fire TV: no hay una descarga distinta por aparato.</p>
+        <h3 class="apk-title">¿Fire TV, TV Box o sin Google Play? Usa el APK</h3>
+        <p>Un solo archivo sirve para celular, Android TV y Fire TV: no hay una descarga distinta por aparato.</p>
         <a class="btn btn--primary" href="https://github.com/kinotvapp/kino-light/releases/latest/download/kino.apk">Descargar APK</a> <a class="btn btn--ghost" href="/instalar/">Cómo se instala</a>
       </div>
       <div class="frame code-box">
@@ -180,13 +182,13 @@
   </div></section>
   <section id="ayuda"><div class="wrap faq">
     <div><div class="kicker">Ayuda</div><h2 class="display">¿Cómo te <em>ayudamos?</em></h2></div>
-    <div><details><summary>¿Es gratis?</summary><p>Sí. Kino no cuesta nada y no trae publicidad ni rastreadores.</p></details><details><summary>¿En qué aparatos funciona?</summary><p>En celulares y tablets Android, Android TV, Google TV, Fire TV y TV Box. Es el mismo APK para todos. También en Windows, Mac, Linux, TV LG con webOS TV Samsung de 2018 en adelante y TV Hisense con VIDAA: mira <a href="/instalar/">cómo se instala</a>.</p></details><details><summary>¿De dónde sale el contenido?</summary><p>De los plugins que tú instalas. Kino no aloja ni controla contenido: cada plugin lo publica su propio autor.</p></details><details><summary>¿Cómo instalo un plugin?</summary><p>Abre la sección de plugins, escribe <code>usuario/repositorio</code>, revisa a qué sitios se conecta y acepta. Desde ese momento aparece en la búsqueda y en el Home.</p></details><details><summary>¿Cómo actualizo?</summary><p>La app se actualiza sola: cuando hay una versión nueva, te lo avisa dentro de Kino.</p></details><details><summary>Aviso legal</summary><p>Kino es un reproductor genérico: no aloja, indexa ni controla contenido y no apoya la piratería. Un plugin es código de terceros publicado por su autor; instalarlo y usarlo es decisión de cada persona, y el contenido es responsabilidad de quien lo publica. El código es abierto (Apache-2.0) y Kino no está afiliado con quienes lo usan o redistribuyen. Se entrega tal cual, sin garantías.</p></details></div>
+    <div><details><summary>¿Es gratis?</summary><p>Sí. Kino no cuesta nada y no trae publicidad ni rastreadores.</p></details><details><summary>¿En qué aparatos funciona?</summary><p>En celulares y tablets Android, Android TV, Google TV, Fire TV y TV Box. Está en <a href="https://play.google.com/store/apps/details?id=app.kinoverse">Google Play</a> con el nombre Kinoverse, y el mismo APK sirve para todos. También en Windows, Mac, Linux, TV LG con webOS TV Samsung de 2018 en adelante y TV Hisense con VIDAA: mira <a href="/instalar/">cómo se instala</a>.</p></details><details><summary>¿De dónde sale el contenido?</summary><p>De los plugins que tú instalas. Kino no aloja ni controla contenido: cada plugin lo publica su propio autor.</p></details><details><summary>¿Cómo instalo un plugin?</summary><p>Abre la sección de plugins, escribe <code>usuario/repositorio</code>, revisa a qué sitios se conecta y acepta. Desde ese momento aparece en la búsqueda y en el Home.</p></details><details><summary>¿Cómo actualizo?</summary><p>Si la instalaste desde Google Play, se actualiza desde ahí. Con el APK, Kino te avisa dentro de la app cuando hay una versión nueva.</p></details><details><summary>Aviso legal</summary><p>Kino es un reproductor genérico: no aloja, indexa ni controla contenido y no apoya la piratería. Un plugin es código de terceros publicado por su autor; instalarlo y usarlo es decisión de cada persona, y el contenido es responsabilidad de quien lo publica. El código es abierto (Apache-2.0) y Kino no está afiliado con quienes lo usan o redistribuyen. Se entrega tal cual, sin garantías.</p></details></div>
   </div></section>
   </main>
   <footer><div class="wrap">
     <span class="site-logo" id="siteLogoFooter"><img src="assets/kino-tv-logo.svg" alt="Kino"></span>
-    <nav><a href="#inicio">Inicio</a><a href="#plugins">Plugins</a><a href="#temas">Temas</a><a href="#comunidad">Comunidad</a><a href="#ayuda">Ayuda</a><a href="https://kinoverse.app/tv/">Kino en la web</a><a href="https://github.com/kinotvapp/kino-light">GitHub</a><a href="/instalar/">Instalar</a><a href="/privacidad/">Privacidad</a><a href="/borrar-cuenta/">Borrar cuenta</a></nav>
-    <p>Código en <a href="https://github.com/kinotvapp/kino-light">kinotvapp/kino-light</a> · Apache-2.0. Kino no aloja contenido ni apoya la piratería; los plugins son responsabilidad de quien los publica.</p>
+    <nav><a href="#inicio">Inicio</a><a href="#plugins">Plugins</a><a href="#temas">Temas</a><a href="#comunidad">Comunidad</a><a href="#ayuda">Ayuda</a><a href="https://kinoverse.app/tv/">Kino en la web</a><a href="https://github.com/kinotvapp/kino-light">GitHub</a><a href="https://play.google.com/store/apps/details?id=app.kinoverse">Google Play</a><a href="/instalar/">Instalar</a><a href="/privacidad/">Privacidad</a><a href="/borrar-cuenta/">Borrar cuenta</a></nav>
+    <p>Código en <a href="https://github.com/kinotvapp/kino-light">kinotvapp/kino-light</a> · Apache-2.0. Kino no aloja contenido ni apoya la piratería; los plugins son responsabilidad de quien los publica. Google Play y su logotipo son marcas comerciales de Google LLC.</p>
   </div></footer>
 </body>
 </html>

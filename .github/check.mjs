@@ -24,7 +24,7 @@ for (const p of [...pages, ...guides]) {
   if (/\bsrc\s*=\s*["']https?:/i.test(html)) fail(`${p}: external src="http..."`);
   if (/url\(\s*['"]?https?:/i.test(html)) fail(`${p}: external url(http...)`);
   ids[p] = [...html.matchAll(/<section\b[^>]*\bid\s*=\s*["']([^"']+)["']/gi)].map((m) => m[1]);
-  for (const s of ['github.com/kinotvapp/kino-light/releases/latest/download/kino.apk', '7702264', '7311825', '7795180', 't.me/Kinoapptv'])
+  for (const s of ['play.google.com/store/apps/details?id=app.kinoverse', 'github.com/kinotvapp/kino-light/releases/latest/download/kino.apk', '7702264', '7311825', '7795180', 't.me/Kinoapptv'])
     if (!html.includes(s)) fail(`${p}: missing ${s}`);
   if (/xuper/i.test(html)) fail(`${p}: contains "xuper"`);
   const wanted = guides.includes(p) ? ['android', 'windows', 'mac', 'linux', 'webos', 'samsung', 'vidaa'] : ['inicio', 'que-es', 'plugins', 'comunidad', 'descargar', 'ayuda'];
